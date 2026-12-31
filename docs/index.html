@@ -55,7 +55,7 @@ nav a:hover{text-decoration:underline}
 table{width:100%;border-collapse:collapse;margin:28px 0 18px}
 td,th{padding:16px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
 th{width:46%;padding-right:24px;font-weight:700}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px)}
+.how th{width:11em}.how td,.how th{padding:10px 0;font-size:15px}.how th{padding-right:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px)}
 .two ul{padding-left:1.3em;margin-top:24px}
 .two li+li{margin-top:10px}
 .me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -68,7 +68,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 footer span{margin-left:auto}
 @media(max-width:760px){.pair,.pair:nth-of-type(even),.two{grid-template-columns:minmax(0,1fr)}.pair:nth-of-type(even) div{order:0}.shot,.hero .shot{height:300px;aspect-ratio:auto;object-fit:cover;object-position:left top}#tate{object-position:right top}.nums{gap:14px}nav b{width:100%;padding-top:12px}footer span{margin-left:0}}
-@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}.nums dt{font-size:14px}}
+@media(max-width:480px){.me{grid-template-columns:minmax(0,1fr)}.nums dt{font-size:13px;line-height:1.5}.how th{width:6.5em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -83,9 +83,10 @@ footer span{margin-left:auto}
 </div></section>
 
 <section class="band"><div class="in">
-<h2>1GB・1,200 万行のファイルで測った時間</h2>
-<dl class="nums"><div><dt>全行の読み込み</dt><dd>0.1<small>秒</small></dd></div><div><dt>全置換</dt><dd>0.03<small>秒</small></dd></div><div><dt>並べ替え</dt><dd>0.13<small>秒</small></dd></div></dl>
-<p class="note">いずれも約の値です。12 スレッドの CPU、メモリ 16GB の PC で、一度読んだファイルを開き直したときの作者の測定です。初めて開くときはディスクの速さで決まり、PC とファイルの内容でも変わります。</p>
+<h2>1GB・949 万行のログで測った時間</h2>
+<dl class="nums"><div><dt>全行の読み込み</dt><dd>0.08<small>秒</small></dd></div><div><dt>全置換 (316 万か所)</dt><dd>0.03<small>秒</small></dd></div><div><dt>並べ替え</dt><dd>0.23<small>秒</small></dd></div></dl>
+<table class="how"><tr><th>測定日と版</th><td>2026 年 12 月 31 日、Hayate 0.5.0 (公開前の版)。作者が測定</td></tr><tr><th>CPU</th><td>AMD Ryzen 5 7430U (6 コア 12 スレッド)</td></tr><tr><th>メモリ、ディスク</th><td>16GB (DDR4-3200)、SATA 接続の SSD</td></tr><tr><th>OS</th><td>Windows 11 Pro (64 ビット)、電源プランは「バランス」</td></tr><tr><th>ファイル</th><td>試験用に作ったアクセスログ。UTF-8、10 億バイト、9,490,159 行 (上の画面写真と同じ作り方)</td></tr><tr><th>測り方</th><td>毎回 Hayate を起動し直して 7 回測り、中央の値を載せています。幅は、読み込み 0.075〜0.100 秒、全置換 0.033〜0.035 秒、並べ替え 0.222〜0.229 秒でした。全置換は「curl」を「CURL」に変えて件数が出るまで、並べ替えは全行を文字の順に並べ終わるまでです</td></tr></table>
+<p class="note">ファイルの内容が Windows のメモリに残っている状態での値です。PC を起動した直後など、ディスクから読むときは、ディスクの速さで決まるので、これより長くかかります。PC とファイルの内容でも変わります。</p>
 </div></section>
 
 <section class="band soft" id="features"><div class="in">
