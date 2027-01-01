@@ -9,73 +9,131 @@ nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);over
 h2{margin:0 0 8px;font-size:23px}section{margin-bottom:44px;scroll-margin-top:16px}article{padding:14px 0;border-top:1px solid #d5dce4;scroll-margin-top:16px}h3{margin:0;font-size:17px}article p{margin:4px 0;max-width:46em}article:target{background:#fff8d6}
 kbd{margin-left:12px;padding:2px 8px;font:13px/1.5 inherit;font-family:inherit;border:1px solid #b9c3ce;border-radius:4px;background:#f4f7fa;font-weight:400}
 .eg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px}code{padding:3px 8px;font:14px/1.7 "BIZ UDGothic",Consolas,monospace;background:#f1f4f8;border-radius:4px;overflow-wrap:anywhere}table{border-collapse:collapse;margin:8px 0}td{padding:4px 18px 4px 0;vertical-align:top}[hidden]{display:none!important}
+small{margin-left:12px;padding:2px 8px;font-size:13px;font-weight:400;border-radius:4px;background:#fde9c8;color:#6b3d00}a.w{color:inherit;text-decoration:underline dotted #6b7785;text-underline-offset:4px}a.w:hover{color:#0b4fc4}img{display:block;max-width:100%;height:auto;margin:12px 0 4px;border:1px solid #d5dce4}details{margin-top:6px}summary{width:max-content;color:#0b4fc4;cursor:pointer}.ck{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.ck input{width:18px;height:18px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}nav{display:none}}
 </style></head><body>
-<header><h1>Hayate ヘルプ</h1><p>メニューの各項目を選ぶとどうなるかの説明です。アプリの中では <b>F1</b> で読めます。<a href="./">紹介ページへ</a></p><label for="q">探す</label><br><input id="q" type="search" placeholder="例: 並べ替え、半角、改行" autocomplete="off"><span id="n" role="status"></span></header>
-<main><nav aria-label="分類"><a href="#g1">使い方</a><a href="#g2">ファイル</a><a href="#g3">編集</a><a href="#g4">編集 &gt; マルチカーソル</a><a href="#g5">編集 &gt; 文字の変換</a><a href="#g6">編集 &gt; エンコード</a><a href="#g7">編集 &gt; 整形</a><a href="#g8">編集 &gt; Markdown</a><a href="#g9">編集 &gt; ルビと傍点</a><a href="#g10">行</a><a href="#g11">検索</a><a href="#g12">検索 &gt; 語句のマーカー</a><a href="#g13">表示</a><a href="#g14">表示 &gt; 改行コード</a><a href="#g15">マクロ</a><a href="#g16">プラグイン</a><a href="#g17">ツール</a><a href="#g18">ヘルプ</a><a href="#g19">CSV (表を開いている間だけ出るメニュー)</a></nav><div>
-<section id="g1"><h2>使い方</h2>
-<article><h3>はじめに: 探したい機能があるとき</h3><p>上の欄に、したいことを表す語を入れてください。「並べ替え」「半角」「改行」のように、名前だけでなく説明の文も探します。</p><p>・メニューの項目を指すと、窓のいちばん下に短い説明が出ます</p><p>・メニューを開いて項目を指したまま F1 を押すと、その項目の説明が開きます</p><p>・Ctrl+Shift+P を押すと、コマンドを名前で探して、そのまま実行できます</p><p>・設定の画面では、項目の右の「?」を指すと説明が出ます</p><p>・文字を変える操作は、Ctrl+Z で元に戻せます</p></article>
-<article><h3>文字を変換するには</h3><p>1. 変えたい文字を、ドラッグか Shift+矢印で選びます</p><p>2. 「編集 &gt; 文字の変換」か、右クリックの「文字の変換」から選びます</p><p>選んでいないと、何も変わりません。「行」メニューの並べ替えなどは、複数の行を選んでいればその行だけに、選んでいなければ文書の全体に効きます。</p></article>
-<article><h3>四角く選ぶ、複数の所を同時に書き換える</h3><p>・Alt を押しながらドラッグすると、四角い範囲を選べます。そのまま入力すると、選んだすべての行に入ります</p><p>・Ctrl を押しながらクリックすると、カーソルが増えます</p><p>・Ctrl+D を押すと、同じ語を 1 つずつ増やして選べます</p><p>・Esc を押すと、カーソルは 1 つに戻ります</p></article>
-<article><h3>検索の正規表現</h3><p>検索の欄の「正規表現」に印を付けると、文字の形で探せます。</p><table><tr><td><code>.</code></td><td>改行のほかの、どの 1 文字でも</td></tr><tr><td><code>\d</code></td><td>数字 1 文字</td></tr><tr><td><code>\s</code></td><td>空白やタブ</td></tr><tr><td><code>[abc]</code></td><td>a、b、c のどれか 1 文字</td></tr><tr><td><code>[^abc]</code></td><td>a、b、c のほかの 1 文字</td></tr><tr><td><code>+</code></td><td>直前のものが 1 回以上続く</td></tr><tr><td><code>*</code></td><td>直前のものが 0 回以上続く</td></tr><tr><td><code>?</code></td><td>直前のものが、あってもなくてもよい</td></tr><tr><td><code>^</code></td><td>行の始まり</td></tr><tr><td><code>$</code></td><td>行の終わり</td></tr><tr><td><code>(a|b)</code></td><td>a か b</td></tr><tr><td><code>\. \( \[</code></td><td>記号そのもの (前に \ を付ける)</td></tr></table><p>例</p><table><tr><td><code>\d{4}/\d{2}/\d{2}</code></td><td>2027/01/01 のような日付</td></tr><tr><td><code>^\s*$</code></td><td>何も書いていない行</td></tr><tr><td><code>「(.+?)」</code></td><td>かぎ括弧の中</td></tr></table><p>置換では、( ) で囲んだ所を $1、$2 で使えます。「(\d+)円」を「¥$1」に置き換えると、「500円」が「¥500」になります。</p></article>
-<article><h3>文字化けしたとき</h3><p>文字コード (文字の記録のしかた) の判断が違っています。「ファイル &gt; 文字コードを指定して開き直す」で、ほかのものを選んでください。日本語のファイルなら、Shift_JIS か UTF-8 のことがほとんどです。</p><p>文字化けしたまま保存すると、元に戻せなくなることがあります。</p></article>
-<article><h3>保存していない文書が消えたとき</h3><p>Hayate が途中で終わったときは、次に起動すると、残っていた控えから戻せます。</p><p>前に保存した内容へ戻したいときは、「ファイル &gt; バックアップ」を開きます。「設定 &gt; ファイル」で「保存時にバックアップを作成」を入れておくと、保存のたびに 1 つ前の内容が残ります。</p></article>
+<header><h1>Hayate ヘルプ</h1><p>使い方、メニューの各項目の説明、言葉の意味をまとめています。点線の付いた言葉を押すと、意味が出ます。アプリの中では <b>F1</b> で読めます。<a href="./">紹介ページへ</a></p><label for="q">探す</label><br><input id="q" type="search" placeholder="例: 並べ替え、半角、改行" autocomplete="off"><label class="ck"><input id="a" type="checkbox" checked>上級者向けの機能も出す</label><span id="n" role="status"></span></header>
+<main><nav aria-label="分類"><a href="#g1">はじめての方へ</a><a href="#g2">困ったとき</a><a href="#g3">用語集</a><a href="#g4">ファイル</a><a href="#g5">編集</a><a href="#g6">編集 &gt; マルチカーソル</a><a href="#g7">編集 &gt; 文字の変換</a><a href="#g8">編集 &gt; エンコード</a><a href="#g9">編集 &gt; 整形</a><a href="#g10">編集 &gt; Markdown</a><a href="#g11">編集 &gt; ルビと傍点</a><a href="#g12">行</a><a href="#g13">検索</a><a href="#g14">検索 &gt; 語句のマーカー</a><a href="#g15">表示</a><a href="#g16">表示 &gt; 改行コード</a><a href="#g17">マクロ</a><a href="#g18">プラグイン</a><a href="#g19">ツール</a><a href="#g20">ヘルプ</a><a href="#g21">CSV (表を開いている間だけ出るメニュー)</a></nav><div>
+<section id="g1"><h2>はじめての方へ</h2>
+<article id="w-画面の見かた"><h3>画面の見かた</h3><p>画像の番号の所の名前と、できることです。</p><table><tr><td>① タイトルバー</td><td>いま開いているファイルの名前が出ます</td></tr><tr><td>② メニュー</td><td>押すと、できることの一覧が開きます</td></tr><tr><td>③ タブ</td><td>開いているファイルです。押すと切り替わります</td></tr><tr><td>④ 行の番号</td><td>上から数えて何行目かを表します</td></tr><tr><td>⑤ 本文</td><td>文字を書く所です。点滅する縦の線 (カーソル) の位置に入ります</td></tr><tr><td>⑥ ステータスバー</td><td>いまの行、<a class="w" href="#w-文字コード" title="文字をファイルに記録するときの決まりです。書いたときと違う決まりで読むと、文字化けします。">文字コード</a>などが出ます。操作の結果や説明もここに出ます</td></tr></table><p>ほかのソフトとの違いは、文字の大きさや色をファイルに保存しないことです。保存されるのは文字だけなので、どのパソコンでも開けます。</p><img src="img/help/screen.png" width="844" height="432" loading="lazy" alt="「画面の見かた」の画面"></article>
+<article id="w-文章を書いて保存する"><h3>文章を書いて保存する</h3><p>1. 「ファイル &gt; 新規作成」を選びます。何も書いていないタブができます</p><p>2. 文章を書きます</p><p>3. 「ファイル &gt; 上書き保存」を選びます。初めて保存するときは、名前と場所を尋ねます</p><p>4. 名前を入れて「保存」を押します</p><p>次からは、Ctrl+S を押すだけで同じファイルに保存します。保存したファイルは「ファイル &gt; 開く」で開けます。ファイルを Hayate の窓へドラッグしても開けます。</p></article>
+<article id="w-「Ctrl+S」のようなキーの押し方"><h3>「Ctrl+S」のようなキーの押し方</h3><p>「Ctrl+S」は、Ctrl キーを押したまま S キーを押す、という意味です。両方を離せば終わりです。「Ctrl+Shift+S」なら、Ctrl と Shift を押したまま S を押します。</p><p>次のものを覚えると、たいていの作業が速くなります。</p><table><tr><td>Ctrl+S</td><td>保存する</td></tr><tr><td>Ctrl+Z</td><td>直前の操作を取り消す</td></tr><tr><td>Ctrl+C</td><td>選んだ文字をコピーする</td></tr><tr><td>Ctrl+V</td><td>コピーした文字を貼り付ける</td></tr><tr><td>Ctrl+F</td><td>文字を探す</td></tr><tr><td>Ctrl+H</td><td>文字を探して、別の文字に置き換える</td></tr><tr><td>F1</td><td>このヘルプを開く</td></tr></table></article>
+<article id="w-探したい機能があるとき"><h3>探したい機能があるとき</h3><p>ヘルプの「探す」の欄に、したいことを表す語を入れてください。「並べ替え」「半角」「改行」のように、名前だけでなく説明の文も探します。</p><p>・メニューの項目を指すと、窓のいちばん下に短い説明が出ます</p><p>・メニューを開いて項目を指したまま F1 を押すと、その項目の説明が開きます</p><p>・Ctrl+Shift+P を押すと、コマンドを名前で探して、そのまま実行できます</p><p>・設定の画面では、項目の右の「?」を指すと説明が出ます</p></article>
+<article id="w-したいことから選ぶ"><h3>したいことから選ぶ</h3><p>左がしたいこと、右が使うメニューです。</p><table><tr><td>文字を探す</td><td>検索 &gt; 検索</td></tr><tr><td>文字をまとめて書き換える</td><td>検索 &gt; 置換</td></tr><tr><td>たくさんのファイルから探す</td><td>検索 &gt; ファイルから検索</td></tr><tr><td>行を順番に並べる</td><td>行 &gt; 昇順に並べ替え</td></tr><tr><td>同じ行を 1 つにする</td><td>行 &gt; 重複行を削除</td></tr><tr><td>全角の英数字を半角にする</td><td>編集 &gt; 文字の変換 &gt; 英数記号だけ半角に変換</td></tr><tr><td>文字数を数える</td><td>ツール &gt; 文書の統計</td></tr><tr><td>2 つの文書の違いを見る</td><td>ツール &gt; ほかのタブと比較</td></tr><tr><td>前に保存した内容に戻す</td><td>ファイル &gt; <a class="w" href="#w-バックアップ" title="保存するときに残しておく、前の内容の写しです。失敗したときに戻せます。">バックアップ</a></td></tr><tr><td>長い行を画面に収める</td><td>表示 &gt; ウィンドウ幅で折り返す</td></tr><tr><td>縦書きで書く</td><td>表示 &gt; 縦書き</td></tr><tr><td>文字を大きくする</td><td>表示 &gt; 文字を大きく</td></tr></table></article>
+<article id="w-「上級者向け」と書いてある機能"><h3>「上級者向け」と書いてある機能</h3><p>プログラムや<a class="w" href="#w-サーバー" title="ほかのパソコンからの求めに応えるコンピューターです。Web ページやメールなどを受け持ちます。">サーバー</a>を扱う人のための機能です。知らなくても、文章を書く、探す、置き換える、並べ替える、印刷する、といった作業には困りません。</p><p>ヘルプの「見る範囲」で「ふだん使う機能」を選ぶと、上級者向けの機能を除いて見られます。</p></article>
+<article id="w-マクロとプラグインの違い"><h3>マクロとプラグインの違い</h3><p><a class="w" href="#w-マクロ" title="いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。">マクロ</a>は「いつもの手作業を、代わりにやってもらうもの」です。<a class="w" href="#w-プラグイン" title="Hayate に後から足せる機能です。使わないものは「プラグイン &gt; プラグインの管理」で止められます。「アドオン」も同じ意味です。">プラグイン</a>は「Hayate に新しい機能を足すもの」です。</p><table><tr><td>例</td><td>マクロ: 毎回している 5 つの操作を、1 回で済ませる</td></tr><tr><td>例</td><td>プラグイン: <a class="w" href="#w-CSV" title="値を「,」で区切って並べた、表のファイルです。Excel などで開けます。区切りがタブなら TSV、スペースかセミコロンなら SSV と呼びます。">CSV</a> のファイルを、表の形で見られるようにする</td></tr></table><p>・マクロは、自分の操作を覚えさせるだけで作れます。プログラムの知識は要りません。選んだときだけ動きます</p><p>・プラグインは、できたものを使うのがふつうです。Hayate には初めからいくつか入っています。起動すると使えるようになり、メニューに項目が増えます</p><p>迷ったら、まずマクロを使ってください。次の「同じ操作を、くり返し自動で行う」に手順があります。</p></article>
+<article id="w-同じ操作を、くり返し自動で行う"><h3>同じ操作を、くり返し自動で行う</h3><p>「各行の頭に ● を付けて、次の行へ進む」を例にします。</p><p>1. 1 行目の頭にカーソルを置きます</p><p>2. 「<a class="w" href="#w-マクロ" title="いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。">マクロ</a> &gt; キー操作の記録を開始/終了」を選びます。ここから覚えます</p><p>3. ● を書いて、Home キー、↓ キーの順に押します</p><p>4. もう一度「マクロ &gt; キー操作の記録を開始/終了」を選びます。覚えるのが終わります</p><p>5. 「マクロ &gt; 記録したマクロを実行」を選ぶたびに、同じ操作を 1 回行います</p><p>何十行もあるときは「マクロ &gt; 記録したマクロを繰り返し実行」で回数を決めると、一度に終わります。間違えたときは Ctrl+Z で戻せます。</p><img src="img/help/macro.png" width="480" height="468" loading="lazy" alt="「同じ操作を、くり返し自動で行う」の画面"></article>
+<article id="w-文字を変換する"><h3>文字を変換する</h3><p>1. 変えたい文字を、マウスのドラッグか Shift+矢印で選びます</p><p>2. 「編集 &gt; 文字の変換」か、右クリックの「文字の変換」から選びます</p><p>選んでいないと、何も変わりません。「行」メニューの並べ替えなどは、複数の行を選んでいればその行だけに、選んでいなければ文書の全体に効きます。</p></article>
+<article id="w-四角い範囲を選ぶ"><h3>四角い範囲を選ぶ</h3><p>Alt キーを押しながらドラッグすると、四角い範囲を選べます。表のように並んだ文字の、1 つの列だけを消したり、コピーしたりするときに使います。</p><p>そのまま文字を書くと、選んだすべての行に同じ文字が入ります。</p><img src="img/help/box.png" width="640" height="200" loading="lazy" alt="「四角い範囲を選ぶ」の画面"></article>
+<article id="w-何か所も同時に書き換える"><h3>何か所も同時に書き換える</h3><p>カーソルを 2 つ以上に増やすと、書いた文字がすべての位置に入ります。</p><p>・同じ語を全部変えたいとき: 語を選んで Ctrl+D を押すと、次の同じ語も選ばれます。必要な数だけ押してから、新しい語を書きます</p><p>・好きな位置に増やしたいとき: Ctrl を押しながらクリックします</p><p>・Esc を押すと、カーソルは 1 つに戻ります</p><img src="img/help/multi.png" width="480" height="538" loading="lazy" alt="「何か所も同時に書き換える」の画面"></article>
 </section>
-<section id="g2"><h2>ファイル</h2>
+<section id="g2"><h2>困ったとき</h2>
+<article id="w-文字化けしたとき"><h3>文字化けしたとき</h3><p>読めない文字が並ぶのは、ファイルの「<a class="w" href="#w-文字コード" title="文字をファイルに記録するときの決まりです。書いたときと違う決まりで読むと、文字化けします。">文字コード</a>」(文字の記録のしかた) の判断が違っているためです。</p><p>1. 保存しないでください。そのまま保存すると、元に戻せなくなることがあります</p><p>2. 「ファイル &gt; 文字コードを指定して開き直す」を開きます</p><p>3. 日本語のファイルなら、まず Shift_JIS、だめなら UTF-8 を選びます</p><img src="img/help/moji.png" width="640" height="468" loading="lazy" alt="「文字化けしたとき」の画面"></article>
+<article id="w-保存していない文書が消えたとき"><h3>保存していない文書が消えたとき</h3><p>Hayate が途中で終わったときは、次に起動すると、残っていた控えから戻せます。</p><p>前に保存した内容へ戻したいときは、「ファイル &gt; <a class="w" href="#w-バックアップ" title="保存するときに残しておく、前の内容の写しです。失敗したときに戻せます。">バックアップ</a>」を開きます。「設定 &gt; ファイル」で「保存時にバックアップを作成」を入れておくと、保存のたびに 1 つ前の内容が残ります。</p></article>
+<article id="w-間違えて消した、変えてしまった"><h3>間違えて消した、変えてしまった</h3><p>Ctrl+Z を押すと、直前の操作を取り消します。続けて押すと、さらに前へ戻ります。戻しすぎたときは Ctrl+Y です。</p><p>「ファイルから置換」は、ファイルに直接保存するので Ctrl+Z では戻せません。</p></article>
+<article id="w-長い行が右にはみ出すとき"><h3>長い行が右にはみ出すとき</h3><p>「表示 &gt; ウィンドウ幅で折り返す」を選ぶと、窓の幅で次の行へ続けて表示します。見た目だけの変化で、ファイルに改行は入りません。</p><p>「表示 &gt; 折り返さない」で元に戻ります。</p><img src="img/help/wrap.png" width="844" height="468" loading="lazy" alt="「長い行が右にはみ出すとき」の画面"></article>
+<article id="w-文字を書いても入らないとき"><h3>文字を書いても入らないとき</h3><p>・「編集 &gt; 書き込み禁止」に印が付いていれば、もう一度選んで外します</p><p>・書くと後ろの文字が消えるときは、「編集 &gt; 上書きモード」に印が付いています。もう一度選んで外します</p><p>・調べ物やメニューの窓が開いたままなら、Esc キーで閉じます</p></article>
+</section>
+<section id="g3"><h2>用語集</h2>
+<article id="w-マクロ"><h3>マクロ</h3><p>いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。</p><details><summary>画像を見る</summary><img src="img/help/macro.png" width="480" height="468" loading="lazy" alt="「マクロ」の画面"></details></article>
+<article id="w-プラグイン"><h3>プラグイン</h3><p>Hayate に後から足せる機能です。使わないものは「プラグイン &gt; プラグインの管理」で止められます。「アドオン」も同じ意味です。</p><p>ほかの人が作ったものは、ファイルを読んだり、通信したりできます。信頼できるものだけを入れてください。</p></article>
+<article id="w-コマンド"><h3>コマンド</h3><p>Hayate にさせる操作の 1 つ 1 つです。メニューの項目は、どれもコマンドです。</p></article>
+<article id="w-カーソル"><h3>カーソル</h3><p>文字が入る位置を示す、点滅する縦の線です。矢印キーかクリックで動かします。</p></article>
+<article id="w-タブ"><h3>タブ</h3><p>2 つの意味があります。窓の上に並ぶ、開いているファイルの見出しと、Tab キーで入る「幅の広い空白」です。</p><p>並べ替えや変換の説明に出てくる「タブ」は、空白のほうです。</p></article>
+<article id="w-ステータスバー"><h3>ステータスバー</h3><p>窓のいちばん下の、細い欄です。いまの行や<a class="w" href="#w-文字コード" title="文字をファイルに記録するときの決まりです。書いたときと違う決まりで読むと、文字化けします。">文字コード</a>、操作の結果が出ます。</p></article>
+<article id="w-クリップボード"><h3>クリップボード</h3><p>コピーや切り取りをした文字を、パソコンが一時的に覚えておく場所です。貼り付けると、ここから文字が出ます。</p></article>
+<article id="w-文字コード"><h3>文字コード</h3><p>文字をファイルに記録するときの決まりです。書いたときと違う決まりで読むと、文字化けします。</p><table><tr><td>UTF-8</td><td>いまの標準です。世界中の文字を使えます</td></tr><tr><td>Shift_JIS</td><td>昔からの日本語の Windows で使われてきました。Excel の <a class="w" href="#w-CSV" title="値を「,」で区切って並べた、表のファイルです。Excel などで開けます。区切りがタブなら TSV、スペースかセミコロンなら SSV と呼びます。">CSV</a> にも多く見られます</td></tr><tr><td>EUC-JP</td><td>昔の Linux などで使われていました</td></tr><tr><td>UTF-16</td><td>Windows の中などで使われます</td></tr></table><details><summary>画像を見る</summary><img src="img/help/moji.png" width="640" height="468" loading="lazy" alt="「文字コード」の画面"></details></article>
+<article id="w-BOM"><h3>BOM</h3><p>UTF-8 などのファイルの先頭に付く、目に見えない印です。古い Excel で <a class="w" href="#w-CSV" title="値を「,」で区切って並べた、表のファイルです。Excel などで開けます。区切りがタブなら TSV、スペースかセミコロンなら SSV と呼びます。">CSV</a> を開くときは、あるほうが文字化けしません。プログラムのファイルでは、ないほうが安全です。</p></article>
+<article id="w-改行コード"><h3>改行コード</h3><p>「ここで行が変わる」ことを、ファイルに記録する印です。Windows は CRLF、Linux や Web は LF を使います。見た目は同じですが、相手の環境に合わせるよう求められることがあります。</p><details><summary>画像を見る</summary><img src="img/help/ws.png" width="480" height="448" loading="lazy" alt="「改行コード」の画面"></details></article>
+<article id="w-折り返し"><h3>折り返し</h3><p>長い行を、画面の中で次の行へ続けて見せることです。改行とは違い、ファイルの中身は変わりません。</p><details><summary>画像を見る</summary><img src="img/help/wrap.png" width="844" height="468" loading="lazy" alt="「折り返し」の画面"></details></article>
+<article id="w-正規表現"><h3>正規表現</h3><p>「数字が 4 つ並んだ所」のように、決まった文字ではなく、形で探すための書き方です。書き方の一覧は「正規表現の書き方」にあります。</p></article>
+<article id="w-字下げ"><h3>字下げ</h3><p>行の頭に空白を入れて、始まりを右へずらすことです。「インデント」も同じ意味です。</p></article>
+<article id="w-ブックマーク"><h3>ブックマーク</h3><p>行に付ける目印です。離れた行へ、キー 1 つで戻れます。</p><details><summary>画像を見る</summary><img src="img/help/mark.png" width="560" height="270" loading="lazy" alt="「ブックマーク」の画面"></details></article>
+<article id="w-ワークスペース"><h3>ワークスペース</h3><p>一緒に使うファイルの組です。保存しておくと、次の日に、同じファイルをまとめて開き直せます。</p></article>
+<article id="w-スニペット"><h3>スニペット</h3><p>よく使う長い文を、短い合言葉で呼び出す仕組みです。たとえば「aisatsu」と書いて Tab を押すと、登録したあいさつ文に変わるようにできます。</p></article>
+<article id="w-バックアップ"><h3>バックアップ</h3><p>保存するときに残しておく、前の内容の写しです。失敗したときに戻せます。</p></article>
+<article id="w-フォント"><h3>フォント</h3><p>文字の形です。明朝体、ゴシック体などがあります。</p></article>
+<article id="w-拡張子"><h3>拡張子</h3><p>ファイルの名前の、最後の「.」より後ろです。「.txt」なら文章、「.csv」なら表、というように中身の種類を表します。</p></article>
+<article id="w-ルビ"><h3>ルビ</h3><p>漢字の横に小さく付ける、ふりがなです。《》を使って書き、「表示 &gt; ルビと<a class="w" href="#w-傍点" title="強調するために、文字の横に付ける点です。">傍点</a>」で本のように見えます。</p><details><summary>画像を見る</summary><img src="img/help/tate.png" width="844" height="660" loading="lazy" alt="「ルビ」の画面"></details></article>
+<article id="w-傍点"><h3>傍点</h3><p>強調するために、文字の横に付ける点です。</p></article>
+<article id="w-CSV"><h3>CSV</h3><p>値を「,」で区切って並べた、表のファイルです。Excel などで開けます。区切りがタブなら TSV、スペースかセミコロンなら SSV と呼びます。</p><details><summary>画像を見る</summary><img src="img/help/csv.png" width="560" height="588" loading="lazy" alt="「CSV」の画面"></details></article>
+<article id="w-区切り文字"><h3>区切り文字</h3><p>表のファイルで、隣の値との境目を示す文字です。「,」やタブがよく使われます。</p></article>
+<article id="w-引用符"><h3>引用符</h3><p>値を囲む「&quot;」です。値の中に「,」や改行があっても、1 つの値だとわかるようにします。</p></article>
+<article id="w-セル"><h3>セル</h3><p>表の、1 つ 1 つのマスです。</p></article>
+<article id="w-ログ"><h3>ログ</h3><p>プログラムが、いつ何をしたかを書き残した記録です。1 日で数 GB になることもあります。</p></article>
+<article id="w-Markdown"><h3>Markdown</h3><p>「# 見出し」「- 箇条書き」のように、簡単な記号で見出しや表を書く方法です。「表示 &gt; ブラウザープレビュー」で、仕上がりを見られます。</p><details><summary>画像を見る</summary><img src="img/help/preview.png" width="844" height="552" loading="lazy" alt="「Markdown」の画面"></details></article>
+<article id="w-HTML"><h3>HTML</h3><p>Web ページを書くための決まりです。&lt;b&gt;太字&lt;/b&gt; のように、&lt; &gt; で囲んだ印を使います。</p></article>
+<article id="w-URL"><h3>URL</h3><p>Web ページの住所です。「https://」で始まります。</p></article>
+<article id="w-ブラウザー"><h3>ブラウザー</h3><p>Web ページを見るソフトです。Edge や Chrome などがあります。</p></article>
+<article id="w-JSON"><h3>JSON</h3><p>プログラムどうしでデータを受け渡すときの、書き方の 1 つです。{ } と [ ] を使います。</p><details><summary>画像を見る</summary><img src="img/help/json.png" width="560" height="458" loading="lazy" alt="「JSON」の画面"></details></article>
+<article id="w-XML"><h3>XML</h3><p>データの書き方の 1 つです。<a class="w" href="#w-HTML" title="Web ページを書くための決まりです。&lt;b&gt;太字&lt;/b&gt; のように、&lt; &gt; で囲んだ印を使います。">HTML</a> と同じように、&lt; &gt; で囲んだ印を使います。</p></article>
+<article id="w-Base64"><h3>Base64</h3><p>どんなデータも、英数字と一部の記号だけで表す方法です。暗号ではありません。</p></article>
+<article id="w-エンコード"><h3>エンコード</h3><p>文字を、決まった別の書き方に直すことです。元に戻すことを「デコード」と呼びます。</p></article>
+<article id="w-16-進"><h3>16 進</h3><p>0 から 9 と A から F の 16 種類で数を表す方法です。ファイルの中身をそのまま見るときに使います。</p></article>
+<article id="w-コメント"><h3>コメント</h3><p>プログラムの中に書く、覚え書きです。動きには影響しません。</p></article>
+<article id="w-JavaScript"><h3>JavaScript</h3><p>プログラムを書く言葉 (プログラミング言語) の 1 つです。Web ページや、Hayate の<a class="w" href="#w-マクロ" title="いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。">マクロ</a>で使います。</p></article>
+<article id="w-サーバー"><h3>サーバー</h3><p>ほかのパソコンからの求めに応えるコンピューターです。Web ページやメールなどを受け持ちます。</p></article>
+<article id="w-SSH"><h3>SSH</h3><p>離れた所にある<a class="w" href="#w-サーバー" title="ほかのパソコンからの求めに応えるコンピューターです。Web ページやメールなどを受け持ちます。">サーバー</a>へ、暗号化した通信でつなぐ方法です。</p></article>
+<article id="w-ターミナル"><h3>ターミナル</h3><p>文字の命令を書いて、コンピューターを動かす画面です。「端末」も同じ意味です。</p></article>
+<article id="w-PowerShell"><h3>PowerShell</h3><p>Windows に入っている、文字の命令でパソコンを動かすソフトです。</p></article>
+<article id="w-TODO"><h3>TODO</h3><p>「後でする」「後で直す」という意味で、文書に書いておく印です。</p></article>
+<article id="w-正規表現の書き方"><h3>正規表現の書き方</h3><p>検索の欄の「<a class="w" href="#w-正規表現" title="「数字が 4 つ並んだ所」のように、決まった文字ではなく、形で探すための書き方です。書き方の一覧は「正規表現の書き方」にあります。">正規表現</a>」に印を付けると使えます。</p><table><tr><td><code>.</code></td><td>改行のほかの、どの 1 文字でも</td></tr><tr><td><code>\d</code></td><td>数字 1 文字</td></tr><tr><td><code>\s</code></td><td>空白やタブ</td></tr><tr><td><code>[abc]</code></td><td>a、b、c のどれか 1 文字</td></tr><tr><td><code>[^abc]</code></td><td>a、b、c のほかの 1 文字</td></tr><tr><td><code>+</code></td><td>直前のものが 1 回以上続く</td></tr><tr><td><code>*</code></td><td>直前のものが 0 回以上続く</td></tr><tr><td><code>?</code></td><td>直前のものが、あってもなくてもよい</td></tr><tr><td><code>^</code></td><td>行の始まり</td></tr><tr><td><code>$</code></td><td>行の終わり</td></tr><tr><td><code>(a|b)</code></td><td>a か b</td></tr><tr><td><code>\. \( \[</code></td><td>記号そのもの (前に \ を付ける)</td></tr></table><p>例</p><table><tr><td><code>\d{4}/\d{2}/\d{2}</code></td><td>2027/01/01 のような日付</td></tr><tr><td><code>^\s*$</code></td><td>何も書いていない行</td></tr><tr><td><code>「(.+?)」</code></td><td>かぎ括弧の中</td></tr></table><p>置換では、( ) で囲んだ所を $1、$2 で使えます。「(\d+)円」を「¥$1」に置き換えると、「500円」が「¥500」になります。</p></article>
+</section>
+<section id="g4"><h2>ファイル</h2>
 <article id="New"><h3>新規作成<kbd>Ctrl+N</kbd></h3><p>何も書いていない文書を、新しいタブで作ります。</p></article>
 <article id="Open"><h3>開く<kbd>Ctrl+O</kbd></h3><p>ファイルを選んで、新しいタブで開きます。複数を選ぶと、まとめて開きます。</p></article>
 <article id="Save"><h3>上書き保存<kbd>Ctrl+S</kbd></h3><p>いまの文書を、元のファイルに保存します。まだ一度も保存していないときは、名前と場所を尋ねます。</p></article>
 <article id="SaveAs"><h3>名前を付けて保存<kbd>Ctrl+Shift+S</kbd></h3><p>名前や場所を変えて保存します。元のファイルは、そのまま残ります。</p></article>
 <article id="SaveAll"><h3>すべて保存</h3><p>変更のある文書を、すべて保存します。</p></article>
 <article id="Reload"><h3>読み直し</h3><p>ファイルをディスクから読み直します。保存していない変更があるときは、先に確認します。</p></article>
-<article id="WsSave"><h3>ワークスペースを保存</h3><p>いま開いているファイルの組を「ワークスペース」として保存します。カーソルの位置、ブックマークなども残り、あとでまとめて開き直せます。</p></article>
-<article id="WsSaveAs"><h3>名前を付けてワークスペースを保存</h3><p>ワークスペースを、新しい名前で保存します。</p></article>
-<article id="WsManage"><h3>ワークスペースの名前の変更・削除</h3><p>保存したワークスペースの名前を変えるか、削除します。中のファイルは消えません。</p></article>
+<article id="WsSave"><h3>ワークスペースを保存</h3><p>いま開いているファイルの組を「<a class="w" href="#w-ワークスペース" title="一緒に使うファイルの組です。保存しておくと、次の日に、同じファイルをまとめて開き直せます。">ワークスペース</a>」として保存します。カーソルの位置、<a class="w" href="#w-ブックマーク" title="行に付ける目印です。離れた行へ、キー 1 つで戻れます。">ブックマーク</a>なども残り、あとでまとめて開き直せます。</p></article>
+<article id="WsSaveAs"><h3>名前を付けてワークスペースを保存</h3><p><a class="w" href="#w-ワークスペース" title="一緒に使うファイルの組です。保存しておくと、次の日に、同じファイルをまとめて開き直せます。">ワークスペース</a>を、新しい名前で保存します。</p></article>
+<article id="WsManage"><h3>ワークスペースの名前の変更・削除</h3><p>保存した<a class="w" href="#w-ワークスペース" title="一緒に使うファイルの組です。保存しておくと、次の日に、同じファイルをまとめて開き直せます。">ワークスペース</a>の名前を変えるか、削除します。中のファイルは消えません。</p></article>
 <article id="History"><h3>バックアップ</h3><p>残してあるバックアップの一覧を出します。いまの内容と比べたり、元に戻したりできます。バックアップを残すには、「設定 &gt; ファイル」で入れておきます。</p></article>
 <article id="SplitFile"><h3>ファイルを分割</h3><p>大きなファイルを、決めた行数ごとに別のファイルへ分けて保存します。元のファイルは変わりません。</p></article>
 <article id="JoinFiles"><h3>ファイルを結合</h3><p>選んだ複数のファイルを、名前の順につないで 1 つのファイルにします。元のファイルは変わりません。</p></article>
-<article id="Print"><h3>印刷<kbd>Ctrl+P</kbd></h3><p>印刷の画面を開きます。仕上がりを見ながら、1 枚に入れるページの数や段の数を選べます。</p></article>
+<article id="Print"><h3>印刷<kbd>Ctrl+P</kbd></h3><p>印刷の画面を開きます。仕上がりを見ながら、1 枚に入れるページの数や段の数を選べます。</p><details><summary>画像を見る</summary><img src="img/help/print.png" width="850" height="621" loading="lazy" alt="「印刷」の画面"></details></article>
 <article id="Shell"><h3>エクスプローラーの右クリックメニューに登録</h3><p>エクスプローラーでファイルを右クリックしたときの一覧に、「Hayate で開く」を出します。もう一度選ぶと外します。</p></article>
 <article id="Close"><h3>閉じる<kbd>Ctrl+W</kbd></h3><p>いまのタブを閉じます。保存していない変更があるときは、先に確認します。</p></article>
 <article id="CloseOthers"><h3>ほかのタブを閉じる</h3><p>いまのタブだけを残し、ほかのタブをすべて閉じます。</p></article>
 <article id="Exit"><h3>終了</h3><p>Hayate を終わります。保存していない変更があるときは、先に確認します。</p></article>
 </section>
-<section id="g3"><h2>編集</h2>
+<section id="g5"><h2>編集</h2>
 <article id="Undo"><h3>元に戻す<kbd>Ctrl+Z</kbd></h3><p>直前の操作を取り消します。続けて押すと、さらに前へ戻ります。</p></article>
 <article id="Redo"><h3>やり直し<kbd>Ctrl+Y</kbd></h3><p>「元に戻す」で取り消した操作を、もう一度行います。</p></article>
-<article id="Cut"><h3>切り取り<kbd>Ctrl+X</kbd></h3><p>選んだ文字を消して、クリップボードに入れます。何も選んでいなければ、行の全体が対象です。</p></article>
-<article id="Copy"><h3>コピー<kbd>Ctrl+C</kbd></h3><p>選んだ文字を、クリップボードに入れます。何も選んでいなければ、行の全体が対象です。</p></article>
-<article id="Paste"><h3>貼り付け<kbd>Ctrl+V</kbd></h3><p>クリップボードの文字を、カーソルの位置に入れます。</p></article>
+<article id="Cut"><h3>切り取り<kbd>Ctrl+X</kbd></h3><p>選んだ文字を消して、<a class="w" href="#w-クリップボード" title="コピーや切り取りをした文字を、パソコンが一時的に覚えておく場所です。貼り付けると、ここから文字が出ます。">クリップボード</a>に入れます。何も選んでいなければ、行の全体が対象です。</p></article>
+<article id="Copy"><h3>コピー<kbd>Ctrl+C</kbd></h3><p>選んだ文字を、<a class="w" href="#w-クリップボード" title="コピーや切り取りをした文字を、パソコンが一時的に覚えておく場所です。貼り付けると、ここから文字が出ます。">クリップボード</a>に入れます。何も選んでいなければ、行の全体が対象です。</p></article>
+<article id="Paste"><h3>貼り付け<kbd>Ctrl+V</kbd></h3><p><a class="w" href="#w-クリップボード" title="コピーや切り取りをした文字を、パソコンが一時的に覚えておく場所です。貼り付けると、ここから文字が出ます。">クリップボード</a>の文字を、カーソルの位置に入れます。</p></article>
 <article id="PasteHist"><h3>クリップボードの履歴<kbd>Ctrl+Shift+C</kbd></h3><p>これまでにコピーした文字の一覧から選んで貼り付けます。新しい順に 50 件まで残ります。</p></article>
-<article id="ClipClear"><h3>クリップボードの履歴を消す</h3><p>クリップボードの履歴を、すべて消します。</p></article>
+<article id="ClipClear"><h3>クリップボードの履歴を消す</h3><p><a class="w" href="#w-クリップボード" title="コピーや切り取りをした文字を、パソコンが一時的に覚えておく場所です。貼り付けると、ここから文字が出ます。">クリップボード</a>の履歴を、すべて消します。</p></article>
 <article id="SelectAll"><h3>すべて選択<kbd>Ctrl+A</kbd></h3><p>文書の全体を選びます。</p></article>
 <article id="SelectLine"><h3>行を選択<kbd>Ctrl+L</kbd></h3><p>カーソルのある行を、行の全体で選びます。</p></article>
-<article id="BoxMode"><h3>矩形選択モード (Alt なしで四角く選ぶ)<kbd>Ctrl+Shift+B</kbd></h3><p>四角い範囲を選べるようにします。入れている間は、Alt を押さずに、ドラッグか Shift+矢印で四角く選べます。もう一度選ぶと戻ります。</p></article>
+<article id="BoxMode"><h3>矩形選択モード (Alt なしで四角く選ぶ)<kbd>Ctrl+Shift+B</kbd></h3><p>四角い範囲を選べるようにします。入れている間は、Alt を押さずに、ドラッグか Shift+矢印で四角く選べます。もう一度選ぶと戻ります。</p><details><summary>画像を見る</summary><img src="img/help/box.png" width="640" height="200" loading="lazy" alt="「矩形選択モード (Alt なしで四角く選ぶ)」の画面"></details></article>
 <article id="DeleteLine"><h3>行を削除<kbd>Ctrl+Shift+K</kbd></h3><p>カーソルのある行を削除します。複数の行を選んでいれば、そのすべてを削除します。</p></article>
 <article id="DeleteToEnd"><h3>行末まで削除<kbd>Ctrl+K</kbd></h3><p>カーソルから行の終わりまでを削除します。すでに行の終わりにいるときは、次の行とつなぎます。</p></article>
 <article id="DuplicateLine"><h3>行を複製<kbd>Ctrl+Shift+D</kbd></h3><p>カーソルのある行と同じ行を、もう 1 つ作ります。</p></article>
 <article id="MoveUp"><h3>行を上へ移動<kbd>Alt+Up</kbd></h3><p>カーソルのある行を、1 つ上の行と入れ替えます。</p></article>
 <article id="MoveDown"><h3>行を下へ移動<kbd>Alt+Down</kbd></h3><p>カーソルのある行を、1 つ下の行と入れ替えます。</p></article>
-<article id="Comment"><h3>コメントの切り替え<kbd>Ctrl+/</kbd></h3><p>選んだ行を、プログラムの「コメント」(実行されない覚え書き) にします。もう一度選ぶと戻します。付ける記号は、言語に合わせて変わります。</p><div class="eg"><code>total = 0;</code><span>→</span><code>// total = 0;</code></div></article>
+<article id="Comment" class="adv"><h3>コメントの切り替え<kbd>Ctrl+/</kbd><small>上級者向け</small></h3><p>選んだ行を、プログラムの「<a class="w" href="#w-コメント" title="プログラムの中に書く、覚え書きです。動きには影響しません。">コメント</a>」(実行されない覚え書き) にします。もう一度選ぶと戻します。付ける記号は、言語に合わせて変わります。</p><div class="eg"><code>total = 0;</code><span>→</span><code>// total = 0;</code></div></article>
 <article id="Date"><h3>日時を挿入<kbd>F5</kbd></h3><p>今日の日付といまの時刻を入れます。</p><div class="eg"><code>2027/01/01 09:30:00</code></div></article>
 <article id="Number"><h3>連番を挿入</h3><p>選んだ行の頭に、1、2、3 … と番号を入れます。始まりの数、増える幅、桁数を決められます。複数のカーソルがあれば、それぞれの位置に入れます。</p><div class="eg"><code>りんご<br>みかん</code><span>→</span><code>1りんご<br>2みかん</code></div></article>
 <article id="Complete"><h3>単語補完<kbd>Ctrl+Space</kbd></h3><p>書きかけの語の続きを、文書の中にある語から選んで入れます。</p></article>
-<article id="CharCode"><h3>文字コードを調べる</h3><p>カーソルの位置にある文字の番号 (文字コード) を調べます。UTF-8、Shift_JIS、HTML などでの書き方を一覧にします。</p></article>
+<article id="CharCode" class="adv"><h3>文字コードを調べる<small>上級者向け</small></h3><p>カーソルの位置にある文字の番号 (<a class="w" href="#w-文字コード" title="文字をファイルに記録するときの決まりです。書いたときと違う決まりで読むと、文字化けします。">文字コード</a>) を調べます。UTF-8、Shift_JIS、<a class="w" href="#w-HTML" title="Web ページを書くための決まりです。&lt;b&gt;太字&lt;/b&gt; のように、&lt; &gt; で囲んだ印を使います。">HTML</a> などでの書き方を一覧にします。</p></article>
 <article id="ReadOnly"><h3>書き込み禁止</h3><p>うっかり書き換えないように、この文書を編集できなくします。もう一度選ぶと戻ります。</p></article>
 <article id="Overwrite"><h3>上書きモード</h3><p>入力した文字を、間に入れずに、カーソルの後ろの文字と置き換えるようにします。もう一度選ぶと戻ります。</p></article>
 </section>
-<section id="g4"><h2>編集 &gt; マルチカーソル</h2>
-<article id="AddNext"><h3>次の同じ語も選択<kbd>Ctrl+D</kbd></h3><p>選んだ語と同じ語を、次の 1 つも一緒に選びます。続けて押すと、選ぶ所が増えていきます。そのまま入力すると、全部が同時に変わります。</p></article>
-<article id="CaretAbove"><h3>上にカーソルを追加<kbd>Ctrl+Alt+Up</kbd></h3><p>1 つ上の行にも、カーソルを増やします。入力した文字は、すべてのカーソルの位置に入ります。</p></article>
-<article id="CaretBelow"><h3>下にカーソルを追加<kbd>Ctrl+Alt+Down</kbd></h3><p>1 つ下の行にも、カーソルを増やします。入力した文字は、すべてのカーソルの位置に入ります。</p></article>
-<article id="CaretsAtLineEnds"><h3>選択行の行末にカーソルを置く<kbd>Shift+Alt+I</kbd></h3><p>選んだすべての行の終わりに、カーソルを置きます。各行の最後に同じ文字を足すときに使います。</p></article>
+<section id="g6"><h2>編集 &gt; マルチカーソル</h2>
+<article id="AddNext"><h3>次の同じ語も選択<kbd>Ctrl+D</kbd></h3><p>選んだ語と同じ語を、次の 1 つも一緒に選びます。続けて押すと、選ぶ所が増えていきます。そのまま入力すると、全部が同時に変わります。</p><details><summary>画像を見る</summary><img src="img/help/multi.png" width="480" height="538" loading="lazy" alt="「次の同じ語も選択」の画面"></details></article>
+<article id="CaretAbove"><h3>上にカーソルを追加<kbd>Ctrl+Alt+Up</kbd></h3><p>1 つ上の行にも、カーソルを増やします。入力した文字は、すべてのカーソルの位置に入ります。</p><details><summary>画像を見る</summary><img src="img/help/multi.png" width="480" height="538" loading="lazy" alt="「上にカーソルを追加」の画面"></details></article>
+<article id="CaretBelow"><h3>下にカーソルを追加<kbd>Ctrl+Alt+Down</kbd></h3><p>1 つ下の行にも、カーソルを増やします。入力した文字は、すべてのカーソルの位置に入ります。</p><details><summary>画像を見る</summary><img src="img/help/multi.png" width="480" height="538" loading="lazy" alt="「下にカーソルを追加」の画面"></details></article>
+<article id="CaretsAtLineEnds"><h3>選択行の行末にカーソルを置く<kbd>Shift+Alt+I</kbd></h3><p>選んだすべての行の終わりに、カーソルを置きます。各行の最後に同じ文字を足すときに使います。</p><details><summary>画像を見る</summary><img src="img/help/multi.png" width="480" height="538" loading="lazy" alt="「選択行の行末にカーソルを置く」の画面"></details></article>
 </section>
-<section id="g5"><h2>編集 &gt; 文字の変換</h2>
+<section id="g7"><h2>編集 &gt; 文字の変換</h2>
 <article id="Upper"><h3>大文字に変換</h3><p>選んだ英字を、すべて大文字にします。</p><div class="eg"><code>Hello World</code><span>→</span><code>HELLO WORLD</code></div></article>
 <article id="Lower"><h3>小文字に変換</h3><p>選んだ英字を、すべて小文字にします。</p><div class="eg"><code>Hello World</code><span>→</span><code>hello world</code></div></article>
 <article id="Title"><h3>先頭だけ大文字</h3><p>選んだ英語の、各単語の先頭だけを大文字にします。</p><div class="eg"><code>hello world</code><span>→</span><code>Hello World</code></div></article>
-<article id="Snake"><h3>snake_case に変換</h3><p>プログラムの名前の書き方を変えます。単語の境目の大文字を、「_ と小文字」にします。Python やデータベースの列の名前でよく使う書き方です。</p><div class="eg"><code>userFirstName</code><span>→</span><code>user_first_name</code></div></article>
-<article id="Camel"><h3>camelCase に変換</h3><p>プログラムの名前の書き方を変えます。「_」を取り、その次の文字を大文字にします。JavaScript や Java でよく使う書き方です。</p><div class="eg"><code>user_first_name</code><span>→</span><code>userFirstName</code></div></article>
+<article id="Snake" class="adv"><h3>snake_case に変換<small>上級者向け</small></h3><p>プログラムの名前の書き方を変えます。単語の境目の大文字を、「_ と小文字」にします。Python やデータベースの列の名前でよく使う書き方です。</p><div class="eg"><code>userFirstName</code><span>→</span><code>user_first_name</code></div></article>
+<article id="Camel" class="adv"><h3>camelCase に変換<small>上級者向け</small></h3><p>プログラムの名前の書き方を変えます。「_」を取り、その次の文字を大文字にします。<a class="w" href="#w-JavaScript" title="プログラムを書く言葉 (プログラミング言語) の 1 つです。Web ページや、Hayate のマクロで使います。">JavaScript</a> や Java でよく使う書き方です。</p><div class="eg"><code>user_first_name</code><span>→</span><code>userFirstName</code></div></article>
 <article id="Half"><h3>半角に変換 (カナ含む)</h3><p>選んだ文字のうち、半角にできるものを半角にします。カタカナも半角になります。</p><div class="eg"><code>ＡＢＣ　１２３　カナ</code><span>→</span><code>ABC 123 ｶﾅ</code></div></article>
 <article id="Full"><h3>全角に変換</h3><p>選んだ文字のうち、全角にできるものを全角にします。</p><div class="eg"><code>ABC 123 ｶﾅ</code><span>→</span><code>ＡＢＣ　１２３　カナ</code></div></article>
 <article id="HalfAscii"><h3>英数記号だけ半角に変換</h3><p>英字、数字、記号、空白だけを半角にします。カタカナは全角のまま残ります。</p><div class="eg"><code>ＡＢＣ　１２３　カナ</code><span>→</span><code>ABC 123 カナ</code></div></article>
@@ -83,27 +141,27 @@ kbd{margin-left:12px;padding:2px 8px;font:13px/1.5 inherit;font-family:inherit;b
 <article id="Hira"><h3>ひらがなに変換</h3><p>カタカナを、ひらがなにします。</p><div class="eg"><code>カタカナ</code><span>→</span><code>かたかな</code></div></article>
 <article id="Kata"><h3>カタカナに変換</h3><p>ひらがなを、カタカナにします。</p><div class="eg"><code>ひらがな</code><span>→</span><code>ヒラガナ</code></div></article>
 </section>
-<section id="g6"><h2>編集 &gt; エンコード</h2>
-<article id="UrlEnc"><h3>URL エンコード</h3><p>URL に入れられない日本語や記号を、% と数字の形にします。</p><div class="eg"><code>検索</code><span>→</span><code>%E6%A4%9C%E7%B4%A2</code></div></article>
-<article id="UrlDec"><h3>URL デコード</h3><p>% と数字の形になった URL を、読める文字に戻します。</p><div class="eg"><code>%E6%A4%9C%E7%B4%A2</code><span>→</span><code>検索</code></div></article>
-<article id="B64Enc"><h3>Base64 エンコード (UTF-8)</h3><p>選んだ文字を Base64 (英数字と一部の記号だけで表す形) にします。メールや設定ファイルで使われます。暗号ではないので、誰でも元に戻せます。</p><div class="eg"><code>こんにちは</code><span>→</span><code>44GT44KT44Gr44Gh44Gv</code></div></article>
-<article id="B64Dec"><h3>Base64 デコード (UTF-8)</h3><p>Base64 になった文字を、元に戻します。</p><div class="eg"><code>44GT44KT44Gr44Gh44Gv</code><span>→</span><code>こんにちは</code></div></article>
-<article id="HtmlEnc"><h3>HTML エスケープ</h3><p>「&lt;」「&gt;」「&amp;」などを、HTML の中で文字として表示できる書き方にします。</p><div class="eg"><code>&lt;b&gt;A&amp;B&lt;/b&gt;</code><span>→</span><code>&amp;lt;b&amp;gt;A&amp;amp;B&amp;lt;/b&amp;gt;</code></div></article>
-<article id="HtmlDec"><h3>HTML エスケープ解除</h3><p>「&amp;lt;」のような HTML の書き方を、元の文字に戻します。</p><div class="eg"><code>&amp;lt;b&amp;gt;A&amp;amp;B&amp;lt;/b&amp;gt;</code><span>→</span><code>&lt;b&gt;A&amp;B&lt;/b&gt;</code></div></article>
-<article id="UniEnc"><h3>\uXXXX に変換</h3><p>日本語などを、\u と番号の形にします。JSON やプログラムに、英数字だけで書くときに使います。</p><div class="eg"><code>あい</code><span>→</span><code>\u3042\u3044</code></div></article>
-<article id="UniDec"><h3>\uXXXX を戻す</h3><p>\u と番号の形になった文字を、元に戻します。</p><div class="eg"><code>\u3042\u3044</code><span>→</span><code>あい</code></div></article>
+<section id="g8"><h2>編集 &gt; エンコード</h2>
+<article id="UrlEnc" class="adv"><h3>URL エンコード<small>上級者向け</small></h3><p><a class="w" href="#w-URL" title="Web ページの住所です。「https://」で始まります。">URL</a> に入れられない日本語や記号を、% と数字の形にします。</p><div class="eg"><code>検索</code><span>→</span><code>%E6%A4%9C%E7%B4%A2</code></div></article>
+<article id="UrlDec" class="adv"><h3>URL デコード<small>上級者向け</small></h3><p>% と数字の形になった <a class="w" href="#w-URL" title="Web ページの住所です。「https://」で始まります。">URL</a> を、読める文字に戻します。</p><div class="eg"><code>%E6%A4%9C%E7%B4%A2</code><span>→</span><code>検索</code></div></article>
+<article id="B64Enc" class="adv"><h3>Base64 エンコード (UTF-8)<small>上級者向け</small></h3><p>選んだ文字を <a class="w" href="#w-Base64" title="どんなデータも、英数字と一部の記号だけで表す方法です。暗号ではありません。">Base64</a> (英数字と一部の記号だけで表す形) にします。メールや設定ファイルで使われます。暗号ではないので、誰でも元に戻せます。</p><div class="eg"><code>こんにちは</code><span>→</span><code>44GT44KT44Gr44Gh44Gv</code></div></article>
+<article id="B64Dec" class="adv"><h3>Base64 デコード (UTF-8)<small>上級者向け</small></h3><p><a class="w" href="#w-Base64" title="どんなデータも、英数字と一部の記号だけで表す方法です。暗号ではありません。">Base64</a> になった文字を、元に戻します。</p><div class="eg"><code>44GT44KT44Gr44Gh44Gv</code><span>→</span><code>こんにちは</code></div></article>
+<article id="HtmlEnc" class="adv"><h3>HTML エスケープ<small>上級者向け</small></h3><p>「&lt;」「&gt;」「&amp;」などを、<a class="w" href="#w-HTML" title="Web ページを書くための決まりです。&lt;b&gt;太字&lt;/b&gt; のように、&lt; &gt; で囲んだ印を使います。">HTML</a> の中で文字として表示できる書き方にします。</p><div class="eg"><code>&lt;b&gt;A&amp;B&lt;/b&gt;</code><span>→</span><code>&amp;lt;b&amp;gt;A&amp;amp;B&amp;lt;/b&amp;gt;</code></div></article>
+<article id="HtmlDec" class="adv"><h3>HTML エスケープ解除<small>上級者向け</small></h3><p>「&amp;lt;」のような <a class="w" href="#w-HTML" title="Web ページを書くための決まりです。&lt;b&gt;太字&lt;/b&gt; のように、&lt; &gt; で囲んだ印を使います。">HTML</a> の書き方を、元の文字に戻します。</p><div class="eg"><code>&amp;lt;b&amp;gt;A&amp;amp;B&amp;lt;/b&amp;gt;</code><span>→</span><code>&lt;b&gt;A&amp;B&lt;/b&gt;</code></div></article>
+<article id="UniEnc" class="adv"><h3>\uXXXX に変換<small>上級者向け</small></h3><p>日本語などを、\u と番号の形にします。<a class="w" href="#w-JSON" title="プログラムどうしでデータを受け渡すときの、書き方の 1 つです。{ } と [ ] を使います。">JSON</a> やプログラムに、英数字だけで書くときに使います。</p><div class="eg"><code>あい</code><span>→</span><code>\u3042\u3044</code></div></article>
+<article id="UniDec" class="adv"><h3>\uXXXX を戻す<small>上級者向け</small></h3><p>\u と番号の形になった文字を、元に戻します。</p><div class="eg"><code>\u3042\u3044</code><span>→</span><code>あい</code></div></article>
 </section>
-<section id="g7"><h2>編集 &gt; 整形</h2>
-<article id="Json"><h3>JSON を整形</h3><p>JSON (データの書き方の 1 つ) に改行と字下げを入れて、読みやすくします。選んでいなければ、文書の全体を整えます。</p></article>
-<article id="JsonMin"><h3>JSON を圧縮</h3><p>JSON の改行と余分な空白を取り、1 行に縮めます。選んでいなければ、文書の全体を縮めます。</p><div class="eg"><code>{ &quot;a&quot;: 1, &quot;b&quot;: [2, 3] }</code><span>→</span><code>{&quot;a&quot;:1,&quot;b&quot;:[2,3]}</code></div></article>
-<article id="Xml"><h3>XML を整形</h3><p>XML に改行と字下げを入れて、読みやすくします。選んでいなければ、文書の全体を整えます。</p></article>
+<section id="g9"><h2>編集 &gt; 整形</h2>
+<article id="Json" class="adv"><h3>JSON を整形<small>上級者向け</small></h3><p><a class="w" href="#w-JSON" title="プログラムどうしでデータを受け渡すときの、書き方の 1 つです。{ } と [ ] を使います。">JSON</a> (データの書き方の 1 つ) に改行と<a class="w" href="#w-字下げ" title="行の頭に空白を入れて、始まりを右へずらすことです。「インデント」も同じ意味です。">字下げ</a>を入れて、読みやすくします。選んでいなければ、文書の全体を整えます。</p><details><summary>画像を見る</summary><img src="img/help/json.png" width="560" height="458" loading="lazy" alt="「JSON を整形」の画面"></details></article>
+<article id="JsonMin" class="adv"><h3>JSON を圧縮<small>上級者向け</small></h3><p><a class="w" href="#w-JSON" title="プログラムどうしでデータを受け渡すときの、書き方の 1 つです。{ } と [ ] を使います。">JSON</a> の改行と余分な空白を取り、1 行に縮めます。選んでいなければ、文書の全体を縮めます。</p><div class="eg"><code>{ &quot;a&quot;: 1, &quot;b&quot;: [2, 3] }</code><span>→</span><code>{&quot;a&quot;:1,&quot;b&quot;:[2,3]}</code></div></article>
+<article id="Xml" class="adv"><h3>XML を整形<small>上級者向け</small></h3><p><a class="w" href="#w-XML" title="データの書き方の 1 つです。HTML と同じように、&lt; &gt; で囲んだ印を使います。">XML</a> に改行と<a class="w" href="#w-字下げ" title="行の頭に空白を入れて、始まりを右へずらすことです。「インデント」も同じ意味です。">字下げ</a>を入れて、読みやすくします。選んでいなければ、文書の全体を整えます。</p></article>
 </section>
-<section id="g8"><h2>編集 &gt; Markdown</h2>
+<section id="g10"><h2>編集 &gt; Markdown</h2>
 <article id="MdBold"><h3>太字<kbd>Ctrl+Alt+B</kbd></h3><p>選んだ文字を、太字にする記号で囲みます。もう一度選ぶと外します。</p><div class="eg"><code>重要</code><span>→</span><code>**重要**</code></div></article>
 <article id="MdItalic"><h3>斜体<kbd>Ctrl+Alt+I</kbd></h3><p>選んだ文字を、斜体にする記号で囲みます。もう一度選ぶと外します。</p><div class="eg"><code>重要</code><span>→</span><code>*重要*</code></div></article>
 <article id="MdStrike"><h3>取り消し線</h3><p>選んだ文字に、取り消し線を付ける記号を入れます。もう一度選ぶと外します。</p><div class="eg"><code>古い値</code><span>→</span><code>~~古い値~~</code></div></article>
-<article id="MdCode"><h3>コード<kbd>Ctrl+Alt+C</kbd></h3><p>選んだ文字を、プログラムの文字として表示する記号で囲みます。複数の行を選ぶと、囲みのコードになります。</p><div class="eg"><code>x = 1</code><span>→</span><code>`x = 1`</code></div></article>
-<article id="MdLink"><h3>リンク<kbd>Ctrl+Alt+K</kbd></h3><p>選んだ文字をリンクにします。URL をコピーしてあれば、行き先に使います。</p><div class="eg"><code>説明書</code><span>→</span><code>[説明書]()</code></div></article>
+<article id="MdCode" class="adv"><h3>コード<kbd>Ctrl+Alt+C</kbd><small>上級者向け</small></h3><p>選んだ文字を、プログラムの文字として表示する記号で囲みます。複数の行を選ぶと、囲みのコードになります。</p><div class="eg"><code>x = 1</code><span>→</span><code>`x = 1`</code></div></article>
+<article id="MdLink"><h3>リンク<kbd>Ctrl+Alt+K</kbd></h3><p>選んだ文字をリンクにします。<a class="w" href="#w-URL" title="Web ページの住所です。「https://」で始まります。">URL</a> をコピーしてあれば、行き先に使います。</p><div class="eg"><code>説明書</code><span>→</span><code>[説明書]()</code></div></article>
 <article id="MdImage"><h3>画像</h3><p>画像を表示する書き方を入れます。</p><div class="eg"><code>写真</code><span>→</span><code>![写真]()</code></div></article>
 <article id="MdHead1"><h3>見出し 1<kbd>Ctrl+Alt+1</kbd></h3><p>いまの行を、いちばん大きい見出しにします。もう一度選ぶと戻します。</p><div class="eg"><code>はじめに</code><span>→</span><code># はじめに</code></div></article>
 <article id="MdHead2"><h3>見出し 2<kbd>Ctrl+Alt+2</kbd></h3><p>いまの行を、2 番目の大きさの見出しにします。</p><div class="eg"><code>はじめに</code><span>→</span><code>## はじめに</code></div></article>
@@ -113,19 +171,19 @@ kbd{margin-left:12px;padding:2px 8px;font:13px/1.5 inherit;font-family:inherit;b
 <article id="MdNumber"><h3>番号付きの箇条書き<kbd>Ctrl+Alt+O</kbd></h3><p>選んだ行を、番号の付いた箇条書きにします。</p><div class="eg"><code>りんご<br>みかん</code><span>→</span><code>1. りんご<br>2. みかん</code></div></article>
 <article id="MdTask"><h3>チェックの枠 / 済みの切り替え<kbd>Ctrl+Alt+X</kbd></h3><p>選んだ行に、チェックの枠を付けます。枠のある行では、済みの印を付けたり外したりします。</p><div class="eg"><code>買い物</code><span>→</span><code>- [ ] 買い物</code></div></article>
 <article id="MdQuote"><h3>引用<kbd>Ctrl+Alt+Q</kbd></h3><p>選んだ行を、引用にします。</p><div class="eg"><code>本文</code><span>→</span><code>&gt; 本文</code></div></article>
-<article id="MdTable"><h3>表を挿入<kbd>Ctrl+Alt+T</kbd></h3><p>列と行の数を決めて、Markdown の表を入れます。</p></article>
+<article id="MdTable"><h3>表を挿入<kbd>Ctrl+Alt+T</kbd></h3><p>列と行の数を決めて、<a class="w" href="#w-Markdown" title="「# 見出し」「- 箇条書き」のように、簡単な記号で見出しや表を書く方法です。「表示 &gt; ブラウザープレビュー」で、仕上がりを見られます。">Markdown</a> の表を入れます。</p></article>
 <article id="MdAlign"><h3>表の桁をそろえる<kbd>Ctrl+Alt+A</kbd></h3><p>カーソルのある表の、縦の線の位置をそろえます。</p></article>
 </section>
-<section id="g9"><h2>編集 &gt; ルビと傍点</h2>
-<article id="RubyAdd"><h3>ルビを振る<kbd>Ctrl+Alt+F</kbd></h3><p>選んだ文字に、ルビ (ふりがな) を付ける記号を入れます。読みは《》の中に書きます。</p><div class="eg"><code>漢字</code><span>→</span><code>｜漢字《》</code></div></article>
-<article id="DotAdd"><h3>傍点を付ける 《《　》》<kbd>Ctrl+Alt+P</kbd></h3><p>選んだ文字を、傍点 (強調の点) を付ける記号で囲みます。</p><div class="eg"><code>強調</code><span>→</span><code>《《強調》》</code></div></article>
-<article id="DotNote"><h3>傍点を付ける ［＃「　」に傍点］</h3><p>選んだ文字の後ろに、青空文庫の書き方で、傍点の注記を付けます。</p><div class="eg"><code>強調</code><span>→</span><code>強調［＃「強調」に傍点］</code></div></article>
+<section id="g11"><h2>編集 &gt; ルビと傍点</h2>
+<article id="RubyAdd"><h3>ルビを振る<kbd>Ctrl+Alt+F</kbd></h3><p>選んだ文字に、<a class="w" href="#w-ルビ" title="漢字の横に小さく付ける、ふりがなです。《》を使って書き、「表示 &gt; ルビと傍点」で本のように見えます。">ルビ</a> (ふりがな) を付ける記号を入れます。読みは《》の中に書きます。</p><div class="eg"><code>漢字</code><span>→</span><code>｜漢字《》</code></div><details><summary>画像を見る</summary><img src="img/help/tate.png" width="844" height="660" loading="lazy" alt="「ルビを振る」の画面"></details></article>
+<article id="DotAdd"><h3>傍点を付ける 《《　》》<kbd>Ctrl+Alt+P</kbd></h3><p>選んだ文字を、<a class="w" href="#w-傍点" title="強調するために、文字の横に付ける点です。">傍点</a> (強調の点) を付ける記号で囲みます。</p><div class="eg"><code>強調</code><span>→</span><code>《《強調》》</code></div></article>
+<article id="DotNote"><h3>傍点を付ける ［＃「　」に傍点］</h3><p>選んだ文字の後ろに、青空文庫の書き方で、<a class="w" href="#w-傍点" title="強調するために、文字の横に付ける点です。">傍点</a>の注記を付けます。</p><div class="eg"><code>強調</code><span>→</span><code>強調［＃「強調」に傍点］</code></div></article>
 </section>
-<section id="g10"><h2>行</h2>
-<article id="SortAsc"><h3>昇順に並べ替え</h3><p>行を、文字の小さい順 (A から Z) に並べ替えます。数字も文字として比べるので、10 は 9 より前になります。複数の行を選んでいれば、その行だけを並べ替えます。</p><div class="eg"><code>9<br>10<br>1</code><span>→</span><code>1<br>10<br>9</code></div></article>
+<section id="g12"><h2>行</h2>
+<article id="SortAsc"><h3>昇順に並べ替え</h3><p>行を、文字の小さい順 (A から Z) に並べ替えます。数字も文字として比べるので、10 は 9 より前になります。複数の行を選んでいれば、その行だけを並べ替えます。</p><div class="eg"><code>9<br>10<br>1</code><span>→</span><code>1<br>10<br>9</code></div><details><summary>画像を見る</summary><img src="img/help/sort.png" width="480" height="468" loading="lazy" alt="「昇順に並べ替え」の画面"></details></article>
 <article id="SortDesc"><h3>降順に並べ替え</h3><p>行を、文字の大きい順 (Z から A) に並べ替えます。複数の行を選んでいれば、その行だけを並べ替えます。</p><div class="eg"><code>a<br>c<br>b</code><span>→</span><code>c<br>b<br>a</code></div></article>
 <article id="SortNoCase"><h3>昇順 (大文字小文字を無視)</h3><p>大文字と小文字を同じものとみなして、小さい順に並べ替えます。</p><div class="eg"><code>b<br>C<br>a</code><span>→</span><code>a<br>b<br>C</code></div></article>
-<article id="SortNumAsc"><h3>数値の昇順</h3><p>行の頭の数を比べて、小さい順に並べ替えます。</p><div class="eg"><code>9<br>10<br>1</code><span>→</span><code>1<br>9<br>10</code></div></article>
+<article id="SortNumAsc"><h3>数値の昇順</h3><p>行の頭の数を比べて、小さい順に並べ替えます。</p><div class="eg"><code>9<br>10<br>1</code><span>→</span><code>1<br>9<br>10</code></div><details><summary>画像を見る</summary><img src="img/help/sort.png" width="480" height="468" loading="lazy" alt="「数値の昇順」の画面"></details></article>
 <article id="SortNumDesc"><h3>数値の降順</h3><p>行の頭の数を比べて、大きい順に並べ替えます。</p><div class="eg"><code>9<br>10<br>1</code><span>→</span><code>10<br>9<br>1</code></div></article>
 <article id="SortLen"><h3>行の長さ順</h3><p>行を、文字数の少ない順に並べ替えます。</p><div class="eg"><code>ccc<br>a<br>bb</code><span>→</span><code>a<br>bb<br>ccc</code></div></article>
 <article id="SortNat"><h3>自然順 (file2 &lt; file10)</h3><p>文字の中にある数を、数として比べて並べ替えます。番号の付いたファイル名に向いています。</p><div class="eg"><code>file10<br>file2<br>file1</code><span>→</span><code>file1<br>file2<br>file10</code></div></article>
@@ -148,120 +206,120 @@ kbd{margin-left:12px;padding:2px 8px;font:13px/1.5 inherit;font-family:inherit;b
 <article id="SplitLines"><h3>区切り文字で行を分割</h3><p>決めた文字の所で改行し、1 行を複数の行に分けます。その文字は消えます。「,」で「a,b,c」を分けると、3 行になります。</p></article>
 <article id="AddPrefix"><h3>行頭・行末に文字を追加</h3><p>すべての行の頭と終わりに、決めた文字を足します。</p></article>
 <article id="Trim"><h3>行末の空白を削除</h3><p>行の終わりにある、見えない空白を消します。</p></article>
-<article id="TrimAll"><h3>行頭と行末の空白を削除</h3><p>行の頭と終わりにある空白を消します。字下げもなくなります。</p></article>
+<article id="TrimAll"><h3>行頭と行末の空白を削除</h3><p>行の頭と終わりにある空白を消します。<a class="w" href="#w-字下げ" title="行の頭に空白を入れて、始まりを右へずらすことです。「インデント」も同じ意味です。">字下げ</a>もなくなります。</p></article>
 <article id="TabToSp"><h3>タブを空白に変換</h3><p>タブを、見た目の幅が同じになる数の空白に変えます。</p></article>
 <article id="SpToTab"><h3>行頭の空白をタブに変換</h3><p>行の頭にある空白を、タブに変えます。</p></article>
 </section>
-<section id="g11"><h2>検索</h2>
-<article id="Find"><h3>検索<kbd>Ctrl+F</kbd></h3><p>文字を探す欄を開きます。正規表現 (「数字の続き」のような、形での指定) も使えます。</p></article>
-<article id="Replace"><h3>置換<kbd>Ctrl+H</kbd></h3><p>文字を探して、別の文字に置き換える欄を開きます。</p></article>
+<section id="g13"><h2>検索</h2>
+<article id="Find"><h3>検索<kbd>Ctrl+F</kbd></h3><p>文字を探す欄を開きます。文字を入れると、合う所に色が付きます。「件数」を押すと、いくつあるかを数えます。「数字の続き」のように、形で探すこともできます (<a class="w" href="#w-正規表現" title="「数字が 4 つ並んだ所」のように、決まった文字ではなく、形で探すための書き方です。書き方の一覧は「正規表現の書き方」にあります。">正規表現</a>)。</p><details><summary>画像を見る</summary><img src="img/help/find.png" width="944" height="432" loading="lazy" alt="「検索」の画面"></details></article>
+<article id="Replace"><h3>置換<kbd>Ctrl+H</kbd></h3><p>文字を探して、別の文字に置き換える欄を開きます。</p><details><summary>画像を見る</summary><img src="img/help/replace.png" width="944" height="432" loading="lazy" alt="「置換」の画面"></details></article>
 <article id="FindNext"><h3>次を検索<kbd>F3</kbd></h3><p>前に探した文字を、カーソルより後ろで探します。</p></article>
 <article id="FindPrev"><h3>前を検索<kbd>Shift+F3</kbd></h3><p>前に探した文字を、カーソルより前で探します。</p></article>
 <article id="FindSel"><h3>カーソル位置の語を検索<kbd>Ctrl+F3</kbd></h3><p>カーソルのある語か、選んだ文字と同じものを、次の位置で探します。</p></article>
 <article id="BatchRep"><h3>まとめて置換<kbd>Alt+H</kbd></h3><p>「この文字を、この文字に」という組をいくつも登録して、一度に置き換えます。表記をそろえるときに使います。</p></article>
-<article id="FindFiles"><h3>ファイルから検索<kbd>Ctrl+Shift+F</kbd></h3><p>フォルダーの中のファイルを、まとめて探します。開いていないファイルも調べ、見つかった行を下の一覧に出します。</p></article>
-<article id="ReplFiles"><h3>ファイルから置換<kbd>Ctrl+Shift+H</kbd></h3><p>フォルダーの中のファイルを、まとめて置き換えて保存します。「元に戻す」では戻せないので、バックアップを残して実行するのが安全です。</p></article>
-<article id="NextHit"><h3>次の検索結果<kbd>F4</kbd></h3><p>「ファイルから検索」などで見つかった、次の行へ移ります。</p></article>
+<article id="FindFiles"><h3>ファイルから検索<kbd>Ctrl+Shift+F</kbd></h3><p>フォルダーの中のファイルを、まとめて探します。開いていないファイルも調べ、見つかった行を下の一覧に出します。</p><details><summary>画像を見る</summary><img src="img/help/grep.png" width="844" height="512" loading="lazy" alt="「ファイルから検索」の画面"></details></article>
+<article id="ReplFiles"><h3>ファイルから置換<kbd>Ctrl+Shift+H</kbd></h3><p>フォルダーの中のファイルを、まとめて置き換えて保存します。「元に戻す」では戻せないので、<a class="w" href="#w-バックアップ" title="保存するときに残しておく、前の内容の写しです。失敗したときに戻せます。">バックアップ</a>を残して実行するのが安全です。</p></article>
+<article id="NextHit"><h3>次の検索結果<kbd>F4</kbd></h3><p>「ファイルから検索」などで見つかった、次の行へ移ります。</p><details><summary>画像を見る</summary><img src="img/help/grep.png" width="844" height="512" loading="lazy" alt="「次の検索結果」の画面"></details></article>
 <article id="PrevHit"><h3>前の検索結果<kbd>Shift+F4</kbd></h3><p>「ファイルから検索」などで見つかった、前の行へ移ります。</p></article>
 <article id="Unfilter"><h3>絞り込みを解除</h3><p>「一致行だけ表示」で隠した行を、すべて表示に戻します。</p></article>
 <article id="GoLine"><h3>指定行へ移動<kbd>Ctrl+G</kbd></h3><p>行の番号を入れて、その行へ移ります。「120:5」のように書くと、120 行目の 5 文字目へ移ります。</p></article>
-<article id="Bracket"><h3>対応する括弧へ移動<kbd>Ctrl+]</kbd></h3><p>カーソルの所にある括弧の、相手の括弧へ移ります。</p></article>
-<article id="BracketSel"><h3>括弧の中を選択<kbd>Ctrl+Shift+]</kbd></h3><p>カーソルを囲む括弧の中を選びます。</p></article>
-<article id="Bookmark"><h3>ブックマークの切り替え<kbd>Ctrl+F2</kbd></h3><p>いまの行に目印を付けます。もう一度選ぶと外します。</p></article>
-<article id="NextMark"><h3>次のブックマーク<kbd>F2</kbd></h3><p>次の目印 (ブックマーク) の行へ移ります。最後まで来たら、最初に戻ります。</p></article>
-<article id="PrevMark"><h3>前のブックマーク<kbd>Shift+F2</kbd></h3><p>前の目印 (ブックマーク) の行へ移ります。</p></article>
+<article id="Bracket" class="adv"><h3>対応する括弧へ移動<kbd>Ctrl+]</kbd><small>上級者向け</small></h3><p>カーソルの所にある括弧の、相手の括弧へ移ります。</p></article>
+<article id="BracketSel" class="adv"><h3>括弧の中を選択<kbd>Ctrl+Shift+]</kbd><small>上級者向け</small></h3><p>カーソルを囲む括弧の中を選びます。</p></article>
+<article id="Bookmark"><h3>ブックマークの切り替え<kbd>Ctrl+F2</kbd></h3><p>いまの行に目印を付けます。もう一度選ぶと外します。</p><details><summary>画像を見る</summary><img src="img/help/mark.png" width="560" height="270" loading="lazy" alt="「ブックマークの切り替え」の画面"></details></article>
+<article id="NextMark"><h3>次のブックマーク<kbd>F2</kbd></h3><p>次の目印 (<a class="w" href="#w-ブックマーク" title="行に付ける目印です。離れた行へ、キー 1 つで戻れます。">ブックマーク</a>) の行へ移ります。最後まで来たら、最初に戻ります。</p><details><summary>画像を見る</summary><img src="img/help/mark.png" width="560" height="270" loading="lazy" alt="「次のブックマーク」の画面"></details></article>
+<article id="PrevMark"><h3>前のブックマーク<kbd>Shift+F2</kbd></h3><p>前の目印 (<a class="w" href="#w-ブックマーク" title="行に付ける目印です。離れた行へ、キー 1 つで戻れます。">ブックマーク</a>) の行へ移ります。</p></article>
 <article id="ClearMarks"><h3>ブックマークをすべて解除</h3><p>この文書の目印を、すべて外します。</p></article>
 <article id="MarkExtract"><h3>ブックマーク行を抽出</h3><p>目印を付けた行だけを集めて、新しいタブに出します。</p></article>
-<article id="OpenUrl"><h3>URL・ファイルパスを開く<kbd>Ctrl+Enter</kbd></h3><p>カーソルの所にある URL をブラウザーで開きます。ファイルの場所なら、そのファイルを開きます。</p></article>
+<article id="OpenUrl"><h3>URL・ファイルパスを開く<kbd>Ctrl+Enter</kbd></h3><p>カーソルの所にある <a class="w" href="#w-URL" title="Web ページの住所です。「https://」で始まります。">URL</a> を<a class="w" href="#w-ブラウザー" title="Web ページを見るソフトです。Edge や Chrome などがあります。">ブラウザー</a>で開きます。ファイルの場所なら、そのファイルを開きます。</p></article>
 </section>
-<section id="g12"><h2>検索 &gt; 語句のマーカー</h2>
-<article id="PenWord"><h3>選択した語句に色を付ける/外す<kbd>Ctrl+M</kbd></h3><p>選んだ語句に、蛍光ペンのような色を付けます。すべての文書の、同じ語句に付きます。もう一度選ぶと外します。</p></article>
+<section id="g14"><h2>検索 &gt; 語句のマーカー</h2>
+<article id="PenWord"><h3>選択した語句に色を付ける/外す<kbd>Ctrl+M</kbd></h3><p>選んだ語句に、蛍光ペンのような色を付けます。すべての文書の、同じ語句に付きます。もう一度選ぶと外します。</p><details><summary>画像を見る</summary><img src="img/help/marker.png" width="560" height="230" loading="lazy" alt="「選択した語句に色を付ける/外す」の画面"></details></article>
 <article id="PenNext"><h3>次の色付き語句へ<kbd>Alt+F3</kbd></h3><p>色を付けた、次の語句へ移ります。</p></article>
 <article id="PenPrev"><h3>前の色付き語句へ<kbd>Shift+Alt+F3</kbd></h3><p>色を付けた、前の語句へ移ります。</p></article>
-<article id="PenList"><h3>マーカーの一覧</h3><p>色を付けた語句の一覧を出します。色を変えたり、正規表現で登録したりできます。</p></article>
+<article id="PenList"><h3>マーカーの一覧</h3><p>色を付けた語句の一覧を出します。色を変えたり、<a class="w" href="#w-正規表現" title="「数字が 4 つ並んだ所」のように、決まった文字ではなく、形で探すための書き方です。書き方の一覧は「正規表現の書き方」にあります。">正規表現</a>で登録したりできます。</p><details><summary>画像を見る</summary><img src="img/help/marker.png" width="560" height="230" loading="lazy" alt="「マーカーの一覧」の画面"></details></article>
 <article id="PenClear"><h3>マーカーをすべて外す</h3><p>色を付けた語句の登録を、すべて消します。</p></article>
 </section>
-<section id="g13"><h2>表示</h2>
-<article id="Wrap0"><h3>折り返さない</h3><p>長い行を、途中で折り返さずに表示します。右に続く部分は、横へ動かして読みます。</p></article>
-<article id="Wrap1"><h3>ウィンドウ幅で折り返す<kbd>Ctrl+1</kbd></h3><p>長い行を、窓の幅で折り返して表示します。ファイルに改行は入りません。</p></article>
-<article id="Wrap2"><h3>指定文字数で折り返す</h3><p>長い行を、決めた文字数で折り返して表示します。ファイルに改行は入りません。</p></article>
-<article id="Vertical"><h3>縦書き (この言語だけ)<kbd>Ctrl+Alt+V</kbd></h3><p>縦書きで表示して、そのまま編集します。同じ言語の文書だけに効きます。もう一度選ぶと、横書きに戻ります。</p></article>
-<article id="Dan"><h3>段組 (この言語だけ)<kbd>Ctrl+Alt+M</kbd></h3><p>新聞のように、文書を段に分けて表示します。もう一度選ぶと戻ります。</p></article>
-<article id="DanSet"><h3>段の数</h3><p>段組の、段の数 (1 から 6) を決めます。</p></article>
-<article id="Ruby"><h3>ルビと傍点 (この言語だけ)<kbd>Ctrl+Alt+R</kbd></h3><p>《》などで書いたルビと傍点を、本のように表示します。もう一度選ぶと、記号のまま表示します。</p></article>
-<article id="Paper"><h3>原稿用紙 (この言語だけ)<kbd>Ctrl+Alt+G</kbd></h3><p>原稿用紙のマス目で表示し、枚数を数えます。もう一度選ぶと戻ります。</p></article>
-<article id="PaperSize"><h3>原稿用紙の文字数と行数</h3><p>原稿用紙の、1 行の文字数と 1 枚の行数を決めます。</p></article>
-<article id="LineNo"><h3>行番号</h3><p>行の左に、行の番号を出します。もう一度選ぶと消します。</p></article>
+<section id="g15"><h2>表示</h2>
+<article id="Wrap0"><h3>折り返さない</h3><p>長い行を、途中で折り返さずに表示します。右に続く部分は、横へ動かして読みます。</p><details><summary>画像を見る</summary><img src="img/help/wrap.png" width="844" height="468" loading="lazy" alt="「折り返さない」の画面"></details></article>
+<article id="Wrap1"><h3>ウィンドウ幅で折り返す<kbd>Ctrl+1</kbd></h3><p>長い行を、窓の幅で<a class="w" href="#w-折り返し" title="長い行を、画面の中で次の行へ続けて見せることです。改行とは違い、ファイルの中身は変わりません。">折り返し</a>て表示します。ファイルに改行は入りません。</p><details><summary>画像を見る</summary><img src="img/help/wrap.png" width="844" height="468" loading="lazy" alt="「ウィンドウ幅で折り返す」の画面"></details></article>
+<article id="Wrap2"><h3>指定文字数で折り返す</h3><p>長い行を、決めた文字数で<a class="w" href="#w-折り返し" title="長い行を、画面の中で次の行へ続けて見せることです。改行とは違い、ファイルの中身は変わりません。">折り返し</a>て表示します。ファイルに改行は入りません。</p></article>
+<article id="Vertical"><h3>縦書き (この言語だけ)<kbd>Ctrl+Alt+V</kbd></h3><p>縦書きで表示して、そのまま編集します。同じ言語の文書だけに効きます。もう一度選ぶと、横書きに戻ります。</p><details><summary>画像を見る</summary><img src="img/help/tate.png" width="844" height="660" loading="lazy" alt="「縦書き (この言語だけ)」の画面"></details></article>
+<article id="Dan"><h3>段組 (この言語だけ)<kbd>Ctrl+Alt+M</kbd></h3><p>新聞のように、文書を段に分けて表示します。もう一度選ぶと戻ります。</p><details><summary>画像を見る</summary><img src="img/help/dan.png" width="844" height="552" loading="lazy" alt="「段組 (この言語だけ)」の画面"></details></article>
+<article id="DanSet"><h3>段の数</h3><p>段組の、段の数 (1 から 6) を決めます。</p><details><summary>画像を見る</summary><img src="img/help/dan.png" width="844" height="552" loading="lazy" alt="「段の数」の画面"></details></article>
+<article id="Ruby"><h3>ルビと傍点 (この言語だけ)<kbd>Ctrl+Alt+R</kbd></h3><p>《》などで書いた<a class="w" href="#w-ルビ" title="漢字の横に小さく付ける、ふりがなです。《》を使って書き、「表示 &gt; ルビと傍点」で本のように見えます。">ルビ</a>と<a class="w" href="#w-傍点" title="強調するために、文字の横に付ける点です。">傍点</a>を、本のように表示します。もう一度選ぶと、記号のまま表示します。</p><details><summary>画像を見る</summary><img src="img/help/tate.png" width="844" height="660" loading="lazy" alt="「ルビと傍点 (この言語だけ)」の画面"></details></article>
+<article id="Paper"><h3>原稿用紙 (この言語だけ)<kbd>Ctrl+Alt+G</kbd></h3><p>原稿用紙のマス目で表示し、枚数を数えます。もう一度選ぶと戻ります。</p><details><summary>画像を見る</summary><img src="img/help/paper.png" width="844" height="552" loading="lazy" alt="「原稿用紙 (この言語だけ)」の画面"></details></article>
+<article id="PaperSize"><h3>原稿用紙の文字数と行数</h3><p>原稿用紙の、1 行の文字数と 1 枚の行数を決めます。</p><details><summary>画像を見る</summary><img src="img/help/paper.png" width="844" height="552" loading="lazy" alt="「原稿用紙の文字数と行数」の画面"></details></article>
+<article id="LineNo"><h3>行番号</h3><p>行の左に、行の番号を出します。もう一度選ぶと消します。</p><details><summary>画像を見る</summary><img src="img/help/screen.png" width="844" height="432" loading="lazy" alt="「行番号」の画面"></details></article>
 <article id="Ruler"><h3>ルーラー</h3><p>本文の上に、文字数の目盛りを出します。もう一度選ぶと消します。</p></article>
-<article id="ShowWs"><h3>空白・タブ</h3><p>空白とタブを、見える印で表示します。印は保存も印刷もされません。</p></article>
-<article id="ShowEol"><h3>改行</h3><p>改行の位置に、見える印を表示します。</p></article>
-<article id="Dark"><h3>ダークテーマ</h3><p>画面を、暗い色にします。もう一度選ぶと、明るい色に戻ります。</p></article>
+<article id="ShowWs"><h3>空白・タブ</h3><p>空白とタブを、見える印で表示します。印は保存も印刷もされません。</p><details><summary>画像を見る</summary><img src="img/help/ws.png" width="480" height="448" loading="lazy" alt="「空白・タブ」の画面"></details></article>
+<article id="ShowEol"><h3>改行</h3><p>改行の位置に、見える印を表示します。</p><details><summary>画像を見る</summary><img src="img/help/ws.png" width="480" height="448" loading="lazy" alt="「改行」の画面"></details></article>
+<article id="Dark"><h3>ダークテーマ</h3><p>画面を、暗い色にします。もう一度選ぶと、明るい色に戻ります。</p><details><summary>画像を見る</summary><img src="img/help/dark.png" width="844" height="432" loading="lazy" alt="「ダークテーマ」の画面"></details></article>
 <article id="ZoomIn"><h3>文字を大きく<kbd>Ctrl++</kbd></h3><p>文字を 1 段階大きくします。</p></article>
 <article id="ZoomOut"><h3>文字を小さく<kbd>Ctrl+-</kbd></h3><p>文字を 1 段階小さくします。</p></article>
 <article id="Font"><h3>フォント</h3><p>本文の文字の形 (フォント) と大きさを選びます。</p></article>
-<article id="Fold"><h3>折りたたみの切り替え<kbd>Ctrl+Shift+[</kbd></h3><p>カーソルのある所のまとまりを、1 行に折りたたみます。もう一度選ぶと開きます。中身は消えません。</p></article>
-<article id="FoldAll"><h3>すべて折りたたむ</h3><p>折りたためる所を、すべて折りたたみます。</p></article>
-<article id="UnfoldAll"><h3>すべて展開</h3><p>折りたたんだ所を、すべて開きます。</p></article>
-<article id="Preview"><h3>ブラウザープレビュー<kbd>Ctrl+Shift+V</kbd></h3><p>Markdown や HTML の仕上がりを、本文の横に表示します。書くと、すぐに変わります。</p></article>
-<article id="OpenBrowser"><h3>ブラウザーで開く<kbd>F12</kbd></h3><p>いまの文書を、いつものブラウザーで表示します。</p></article>
-<article id="Side"><h3>フォルダーとアウトライン<kbd>Ctrl+B</kbd></h3><p>左に、フォルダーの中のファイルと、見出しの一覧を出します。もう一度選ぶと消します。</p></article>
-<article id="Bottom"><h3>結果・出力パネル<kbd>Ctrl+J</kbd></h3><p>下に、検索の結果や、実行したコマンドの出力を出します。もう一度選ぶと消します。</p></article>
-<article id="Split"><h3>上下に分割<kbd>Ctrl+\</kbd></h3><p>1 つの文書を、上下 2 つに分けて表示します。離れた 2 か所を見比べられます。もう一度選ぶと戻ります。</p></article>
-<article id="Hex"><h3>16進表示・編集</h3><p>ファイルの中身を、0 から F の数字 (16 進) で表示して編集します。文字ではないファイルを調べるときに使います。</p></article>
+<article id="Fold" class="adv"><h3>折りたたみの切り替え<kbd>Ctrl+Shift+[</kbd><small>上級者向け</small></h3><p>カーソルのある所のまとまりを、1 行に折りたたみます。もう一度選ぶと開きます。中身は消えません。</p><details><summary>画像を見る</summary><img src="img/help/fold.png" width="480" height="568" loading="lazy" alt="「折りたたみの切り替え」の画面"></details></article>
+<article id="FoldAll" class="adv"><h3>すべて折りたたむ<small>上級者向け</small></h3><p>折りたためる所を、すべて折りたたみます。</p><details><summary>画像を見る</summary><img src="img/help/fold.png" width="480" height="568" loading="lazy" alt="「すべて折りたたむ」の画面"></details></article>
+<article id="UnfoldAll" class="adv"><h3>すべて展開<small>上級者向け</small></h3><p>折りたたんだ所を、すべて開きます。</p></article>
+<article id="Preview"><h3>ブラウザープレビュー<kbd>Ctrl+Shift+V</kbd></h3><p><a class="w" href="#w-Markdown" title="「# 見出し」「- 箇条書き」のように、簡単な記号で見出しや表を書く方法です。「表示 &gt; ブラウザープレビュー」で、仕上がりを見られます。">Markdown</a> や <a class="w" href="#w-HTML" title="Web ページを書くための決まりです。&lt;b&gt;太字&lt;/b&gt; のように、&lt; &gt; で囲んだ印を使います。">HTML</a> の仕上がりを、本文の横に表示します。書くと、すぐに変わります。</p><details><summary>画像を見る</summary><img src="img/help/preview.png" width="844" height="552" loading="lazy" alt="「ブラウザープレビュー」の画面"></details></article>
+<article id="OpenBrowser"><h3>ブラウザーで開く<kbd>F12</kbd></h3><p>いまの文書を、いつもの<a class="w" href="#w-ブラウザー" title="Web ページを見るソフトです。Edge や Chrome などがあります。">ブラウザー</a>で表示します。</p><details><summary>画像を見る</summary><img src="img/help/preview.png" width="844" height="552" loading="lazy" alt="「ブラウザーで開く」の画面"></details></article>
+<article id="Side"><h3>フォルダーとアウトライン<kbd>Ctrl+B</kbd></h3><p>左に、フォルダーの中のファイルと、見出しの一覧を出します。もう一度選ぶと消します。</p><details><summary>画像を見る</summary><img src="img/help/side.png" width="844" height="432" loading="lazy" alt="「フォルダーとアウトライン」の画面"></details></article>
+<article id="Bottom"><h3>結果・出力パネル<kbd>Ctrl+J</kbd></h3><p>下に、検索の結果や、実行したコマンドの出力を出します。もう一度選ぶと消します。</p><details><summary>画像を見る</summary><img src="img/help/grep.png" width="844" height="512" loading="lazy" alt="「結果・出力パネル」の画面"></details></article>
+<article id="Split"><h3>上下に分割<kbd>Ctrl+\</kbd></h3><p>1 つの文書を、上下 2 つに分けて表示します。離れた 2 か所を見比べられます。もう一度選ぶと戻ります。</p><details><summary>画像を見る</summary><img src="img/help/split.png" width="844" height="432" loading="lazy" alt="「上下に分割」の画面"></details></article>
+<article id="Hex" class="adv"><h3>16進表示・編集<small>上級者向け</small></h3><p>ファイルの中身を、0 から F の数字 (<a class="w" href="#w-16-進" title="0 から 9 と A から F の 16 種類で数を表す方法です。ファイルの中身をそのまま見るときに使います。">16 進</a>) で表示して編集します。文字ではないファイルを調べるときに使います。</p><details><summary>画像を見る</summary><img src="img/help/hex.png" width="844" height="432" loading="lazy" alt="「16進表示・編集」の画面"></details></article>
 <article id="NextTab"><h3>次のタブ<kbd>Ctrl+Tab</kbd></h3><p>右隣のタブに切り替えます。</p></article>
 <article id="PrevTab"><h3>前のタブ<kbd>Ctrl+Shift+Tab</kbd></h3><p>左隣のタブに切り替えます。</p></article>
-<article id="Lang"><h3>言語を選択</h3><p>色分けに使う言語を選びます。ふつうは、ファイルの名前から自動で決まります。</p></article>
+<article id="Lang" class="adv"><h3>言語を選択<small>上級者向け</small></h3><p>色分けに使う言語を選びます。ふつうは、ファイルの名前から自動で決まります。</p></article>
 </section>
-<section id="g14"><h2>表示 &gt; 改行コード</h2>
-<article id="EolCrLf"><h3>改行を CRLF に統一</h3><p>改行の記録のしかたを、Windows で一般的な CRLF にそろえます。見た目は変わりません。</p></article>
-<article id="EolLf"><h3>改行を LF に統一</h3><p>改行の記録のしかたを、Linux や Web で一般的な LF にそろえます。見た目は変わりません。</p></article>
-<article id="EolCr"><h3>改行を CR に統一</h3><p>改行の記録のしかたを、古い Mac の CR にそろえます。ふつうは使いません。</p></article>
+<section id="g16"><h2>表示 &gt; 改行コード</h2>
+<article id="EolCrLf" class="adv"><h3>改行を CRLF に統一<small>上級者向け</small></h3><p>改行の記録のしかたを、Windows で一般的な <a class="w" href="#w-改行コード" title="「ここで行が変わる」ことを、ファイルに記録する印です。Windows は CRLF、Linux や Web は LF を使います。見た目は同じですが、相手の環境に合わせるよう求められることがあります。">CRLF</a> にそろえます。見た目は変わりません。</p></article>
+<article id="EolLf" class="adv"><h3>改行を LF に統一<small>上級者向け</small></h3><p>改行の記録のしかたを、Linux や Web で一般的な <a class="w" href="#w-改行コード" title="「ここで行が変わる」ことを、ファイルに記録する印です。Windows は CRLF、Linux や Web は LF を使います。見た目は同じですが、相手の環境に合わせるよう求められることがあります。">LF</a> にそろえます。見た目は変わりません。</p></article>
+<article id="EolCr" class="adv"><h3>改行を CR に統一<small>上級者向け</small></h3><p>改行の記録のしかたを、古い Mac の CR にそろえます。ふつうは使いません。</p></article>
 </section>
-<section id="g15"><h2>マクロ</h2>
-<article id="RecMacro"><h3>キー操作の記録を開始/終了<kbd>Ctrl+Shift+R</kbd></h3><p>キーの操作を覚え始めます。もう一度選ぶと、覚えるのを終わります。同じ操作を繰り返すときに使います。</p></article>
+<section id="g17"><h2>マクロ</h2>
+<article id="RecMacro"><h3>キー操作の記録を開始/終了<kbd>Ctrl+Shift+R</kbd></h3><p>キーの操作を覚え始めます。もう一度選ぶと、覚えるのを終わります。同じ操作を繰り返すときに使います。</p><details><summary>画像を見る</summary><img src="img/help/macro.png" width="480" height="468" loading="lazy" alt="「キー操作の記録を開始/終了」の画面"></details></article>
 <article id="PlayMacro"><h3>記録したマクロを実行<kbd>Ctrl+Shift+E</kbd></h3><p>覚えた操作を、1 回行います。</p></article>
 <article id="PlayMany"><h3>記録したマクロを繰り返し実行</h3><p>覚えた操作を、決めた回数だけ続けて行います。</p></article>
-<article id="ShowMacro"><h3>記録したマクロをコードで開く</h3><p>覚えた操作を、JavaScript のプログラムとして新しいタブに出します。直して保存すると、あとで使えます。</p></article>
-<article id="RunThis"><h3>このタブをマクロとして実行<kbd>Ctrl+F5</kbd></h3><p>いまの文書を、マクロ (JavaScript) として実行します。</p></article>
-<article id="RunFile"><h3>マクロファイルを実行</h3><p>保存してあるマクロのファイルを選んで、実行します。</p></article>
-<article id="MacroFolder"><h3>マクロフォルダーを開く</h3><p>マクロを置くフォルダーを開きます。ここに置いた .js ファイルが、メニューに並びます。</p></article>
+<article id="ShowMacro" class="adv"><h3>記録したマクロをコードで開く<small>上級者向け</small></h3><p>覚えた操作を、<a class="w" href="#w-JavaScript" title="プログラムを書く言葉 (プログラミング言語) の 1 つです。Web ページや、Hayate のマクロで使います。">JavaScript</a> のプログラムとして新しいタブに出します。直して保存すると、あとで使えます。</p></article>
+<article id="RunThis" class="adv"><h3>このタブをマクロとして実行<kbd>Ctrl+F5</kbd><small>上級者向け</small></h3><p>いまの文書を、<a class="w" href="#w-マクロ" title="いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。">マクロ</a> (<a class="w" href="#w-JavaScript" title="プログラムを書く言葉 (プログラミング言語) の 1 つです。Web ページや、Hayate のマクロで使います。">JavaScript</a>) として実行します。</p></article>
+<article id="RunFile" class="adv"><h3>マクロファイルを実行<small>上級者向け</small></h3><p>保存してある<a class="w" href="#w-マクロ" title="いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。">マクロ</a>のファイルを選んで、実行します。</p></article>
+<article id="MacroFolder" class="adv"><h3>マクロフォルダーを開く<small>上級者向け</small></h3><p><a class="w" href="#w-マクロ" title="いくつもの操作をまとめて、1 回で行えるようにしたものです。自分の操作を覚えさせて作れます。">マクロ</a>を置くフォルダーを開きます。ここに置いた .js ファイルが、メニューに並びます。</p></article>
 </section>
-<section id="g16"><h2>プラグイン</h2>
-<article id="PluginManage"><h3>プラグインの管理</h3><p>追加の機能 (プラグイン) の一覧を出します。使わないものを止められます。</p></article>
-<article id="PluginReload"><h3>再読み込み</h3><p>プラグインを読み直します。自分で作ったものを直した後に使います。</p></article>
-<article id="PluginNew"><h3>新しいプラグインを作る</h3><p>新しいプラグインのひな形を作ります。</p></article>
-<article id="plugin.ssh.open"><h3>SSH ターミナルを開く</h3><p>離れた所にあるサーバーにつないで、文字の命令で操作する窓を開きます。</p></article>
-<article id="plugin.ssh.shell"><h3>PowerShell の端末を開く</h3><p>この PC の PowerShell を、同じ窓の中で開きます。</p></article>
-<article id="plugin.todo.list"><h3>TODO を一覧にする</h3><p>文書の中の「TODO」か「FIXME」と書いた行を集めて、一覧にします。</p></article>
+<section id="g18"><h2>プラグイン</h2>
+<article id="PluginManage"><h3>プラグインの管理</h3><p>追加の機能 (<a class="w" href="#w-プラグイン" title="Hayate に後から足せる機能です。使わないものは「プラグイン &gt; プラグインの管理」で止められます。「アドオン」も同じ意味です。">プラグイン</a>) の一覧を出します。使わないものを止められます。</p></article>
+<article id="PluginReload" class="adv"><h3>再読み込み<small>上級者向け</small></h3><p><a class="w" href="#w-プラグイン" title="Hayate に後から足せる機能です。使わないものは「プラグイン &gt; プラグインの管理」で止められます。「アドオン」も同じ意味です。">プラグイン</a>を読み直します。自分で作ったプラグインを直した後に使います。</p></article>
+<article id="PluginNew" class="adv"><h3>新しいプラグインを作る<small>上級者向け</small></h3><p>新しい<a class="w" href="#w-プラグイン" title="Hayate に後から足せる機能です。使わないものは「プラグイン &gt; プラグインの管理」で止められます。「アドオン」も同じ意味です。">プラグイン</a>のひな形を作ります。</p></article>
+<article id="plugin.ssh.open" class="adv"><h3>SSH ターミナルを開く<small>上級者向け</small></h3><p>離れた所にある<a class="w" href="#w-サーバー" title="ほかのパソコンからの求めに応えるコンピューターです。Web ページやメールなどを受け持ちます。">サーバー</a>につないで、文字の命令で操作する窓を開きます。</p></article>
+<article id="plugin.ssh.shell" class="adv"><h3>PowerShell の端末を開く<small>上級者向け</small></h3><p>この PC の <a class="w" href="#w-PowerShell" title="Windows に入っている、文字の命令でパソコンを動かすソフトです。">PowerShell</a> を、同じ窓の中で開きます。</p></article>
+<article id="plugin.todo.list" class="adv"><h3>TODO を一覧にする<small>上級者向け</small></h3><p>文書の中の「<a class="w" href="#w-TODO" title="「後でする」「後で直す」という意味で、文書に書いておく印です。">TODO</a>」か「FIXME」と書いた行を集めて、一覧にします。</p></article>
 </section>
-<section id="g17"><h2>ツール</h2>
-<article id="Palette"><h3>コマンドを検索<kbd>Ctrl+Shift+P</kbd></h3><p>コマンドの名前の一部を入れて、探して実行します。メニューのどこにあるかわからないときに使います。</p></article>
-<article id="Spell"><h3>スペルチェック</h3><p>英語などのつづりの誤りに、波線を付けます。もう一度選ぶと消します。</p></article>
+<section id="g19"><h2>ツール</h2>
+<article id="Palette"><h3>コマンドを検索<kbd>Ctrl+Shift+P</kbd></h3><p>コマンドの名前の一部を入れて、探して実行します。メニューのどこにあるかわからないときに使います。</p><details><summary>画像を見る</summary><img src="img/help/palette.png" width="560" height="471" loading="lazy" alt="「コマンドを検索」の画面"></details></article>
+<article id="Spell"><h3>スペルチェック</h3><p>英語などのつづりの誤りに、波線を付けます。もう一度選ぶと消します。</p><details><summary>画像を見る</summary><img src="img/help/spell.png" width="480" height="180" loading="lazy" alt="「スペルチェック」の画面"></details></article>
 <article id="SpellNext"><h3>次のスペルの誤りへ<kbd>F7</kbd></h3><p>次のつづりの誤りへ移ります。</p></article>
-<article id="Compare"><h3>ほかのタブと比較</h3><p>いまの文書と、ほかのタブの文書を並べて、違う行に色を付けます。</p></article>
+<article id="Compare"><h3>ほかのタブと比較</h3><p>いまの文書と、ほかのタブの文書を並べて、違う行に色を付けます。</p><details><summary>画像を見る</summary><img src="img/help/compare.png" width="1200" height="330" loading="lazy" alt="「ほかのタブと比較」の画面"></details></article>
 <article id="Stats"><h3>文書の統計</h3><p>行の数、文字数、原稿用紙の枚数などを数えます。選んだ範囲の数も出します。</p></article>
-<article id="RunShell"><h3>コマンドを実行</h3><p>Windows のコマンドを実行して、出力を下の欄に表示します。</p></article>
-<article id="Snip"><h3>スニペットを編集</h3><p>短い語を、決まった長い文に展開する登録 (スニペット) を編集します。見出し語を書いて Tab を押すと、展開します。</p></article>
+<article id="RunShell" class="adv"><h3>コマンドを実行<small>上級者向け</small></h3><p>Windows のコマンドを実行して、出力を下の欄に表示します。</p></article>
+<article id="Snip" class="adv"><h3>スニペットを編集<small>上級者向け</small></h3><p>短い語を、決まった長い文に展開する登録 (<a class="w" href="#w-スニペット" title="よく使う長い文を、短い合言葉で呼び出す仕組みです。たとえば「aisatsu」と書いて Tab を押すと、登録したあいさつ文に変わるようにできます。">スニペット</a>) を編集します。見出し語を書いて Tab を押すと、展開します。</p></article>
 <article id="KeyMap"><h3>キー割り当て</h3><p>コマンドを動かすキーを変えます。</p></article>
-<article id="LangPrefs"><h3>言語ごとの設定</h3><p>言語や拡張子ごとに、タブの幅や折り返しなどの設定を変えます。</p></article>
-<article id="Options"><h3>設定<kbd>Ctrl+,</kbd></h3><p>表示、編集、ファイルなどの設定を変えます。項目の右の「?」に説明があります。</p></article>
+<article id="LangPrefs" class="adv"><h3>言語ごとの設定<small>上級者向け</small></h3><p>言語や<a class="w" href="#w-拡張子" title="ファイルの名前の、最後の「.」より後ろです。「.txt」なら文章、「.csv」なら表、というように中身の種類を表します。">拡張子</a>ごとに、タブの幅や<a class="w" href="#w-折り返し" title="長い行を、画面の中で次の行へ続けて見せることです。改行とは違い、ファイルの中身は変わりません。">折り返し</a>などの設定を変えます。</p></article>
+<article id="Options"><h3>設定<kbd>Ctrl+,</kbd></h3><p>表示、編集、ファイルなどの設定を変えます。項目の右の「?」に説明があります。</p><details><summary>画像を見る</summary><img src="img/help/options.png" width="610" height="533" loading="lazy" alt="「設定」の画面"></details></article>
 </section>
-<section id="g18"><h2>ヘルプ</h2>
+<section id="g20"><h2>ヘルプ</h2>
 <article id="Help"><h3>ヘルプを開く<kbd>F1</kbd></h3><p>この窓を開きます。メニューを開いて項目を指したまま F1 を押すと、その項目の説明が出ます。</p></article>
 <article id="Terms"><h3>Hayate の使用許諾条項 (個人向け)</h3><p>個人で使うときの条件を表示します。</p></article>
 <article id="TermsBiz"><h3>Hayate の使用許諾条項 (事業者向け)</h3><p>会社などの業務で使うときの条件を表示します。</p></article>
 <article id="Licenses"><h3>含まれるソフトウェアのライセンス</h3><p>Hayate に含まれる、ほかの人が作った部品の利用条件を表示します。</p></article>
 <article id="About"><h3>Hayate について</h3><p>Hayate の版と、設定を保存している場所を表示します。</p></article>
 </section>
-<section id="g19"><h2>CSV (表を開いている間だけ出るメニュー)</h2>
+<section id="g21"><h2>CSV (表を開いている間だけ出るメニュー)</h2>
 <article id="CsvOff"><h3>通常表示</h3><p>表をやめて、ふつうの文字の表示に戻します。</p></article>
-<article id="CsvComma"><h3>カンマ区切り</h3><p>「,」で区切られた表として表示します。</p></article>
-<article id="CsvTab"><h3>タブ区切り</h3><p>タブで区切られた表として表示します。</p></article>
+<article id="CsvComma"><h3>カンマ区切り</h3><p>「,」で区切られた表として表示します。</p><details><summary>画像を見る</summary><img src="img/help/csv.png" width="560" height="588" loading="lazy" alt="「カンマ区切り」の画面"></details></article>
+<article id="CsvTab"><h3>タブ区切り</h3><p>タブで区切られた表として表示します。</p><details><summary>画像を見る</summary><img src="img/help/csv.png" width="560" height="588" loading="lazy" alt="「タブ区切り」の画面"></details></article>
 <article id="CsvSemi"><h3>セミコロン区切り</h3><p>「;」で区切られた表として表示します。</p></article>
 <article id="CsvPipe"><h3>縦棒区切り</h3><p>「|」で区切られた表として表示します。</p></article>
-<article id="CsvSpace"><h3>スペース区切り</h3><p>スペース 1 つで区切られた表として表示します。桁をそろえるために続けて並べたスペースは、「区切り文字を指定」の「続くスペース」を使います。</p></article>
-<article id="CsvDelim"><h3>区切り文字を指定</h3><p>何で区切るかを選びます。自動検出、決まった文字、正規表現が使えます。</p></article>
-<article id="CsvCells"><h3>セル単位で選択・編集</h3><p>表計算ソフトのように、セルを単位にして選びます。外すと、文字を単位にして編集します。</p></article>
+<article id="CsvSpace"><h3>スペース区切り</h3><p>スペース 1 つで区切られた表として表示します。桁をそろえるために続けて並べたスペースは、「<a class="w" href="#w-区切り文字" title="表のファイルで、隣の値との境目を示す文字です。「,」やタブがよく使われます。">区切り文字</a>を指定」の「続くスペース」を使います。</p></article>
+<article id="CsvDelim"><h3>区切り文字を指定</h3><p>何で区切るかを選びます。自動検出、決まった文字、<a class="w" href="#w-正規表現" title="「数字が 4 つ並んだ所」のように、決まった文字ではなく、形で探すための書き方です。書き方の一覧は「正規表現の書き方」にあります。">正規表現</a>が使えます。</p><details><summary>画像を見る</summary><img src="img/help/csvdelim.png" width="490" height="181" loading="lazy" alt="「区切り文字を指定」の画面"></details></article>
+<article id="CsvCells"><h3>セル単位で選択・編集</h3><p>表計算ソフトのように、<a class="w" href="#w-セル" title="表の、1 つ 1 つのマスです。">セル</a>を単位にして選びます。外すと、文字を単位にして編集します。</p><details><summary>画像を見る</summary><img src="img/help/csv.png" width="560" height="588" loading="lazy" alt="「セル単位で選択・編集」の画面"></details></article>
 <article id="CsvAutoAsc"><h3>この列で昇順 (数値か文字かを自動で判断)</h3><p>この列の値で、行を小さい順に並べ替えます。数だけの列なら数として、それ以外なら文字として比べます。1 行目は動きません。</p></article>
 <article id="CsvAutoDesc"><h3>この列で降順 (数値か文字かを自動で判断)</h3><p>この列の値で、行を大きい順に並べ替えます。数だけの列なら数として、それ以外なら文字として比べます。1 行目は動きません。</p></article>
 <article id="CsvSortAsc"><h3>この列で昇順</h3><p>この列を文字として比べて、行を小さい順に並べ替えます。1 行目は動きません。</p></article>
@@ -269,8 +327,8 @@ kbd{margin-left:12px;padding:2px 8px;font:13px/1.5 inherit;font-family:inherit;b
 <article id="CsvNumAsc"><h3>この列で数値の昇順</h3><p>この列を数として比べて、行を小さい順に並べ替えます。1 行目は動きません。</p></article>
 <article id="CsvNumDesc"><h3>この列で数値の降順</h3><p>この列を数として比べて、行を大きい順に並べ替えます。1 行目は動きません。</p></article>
 <article id="CsvUnique"><h3>この列が重複する行を削除</h3><p>この列の値が同じ行が 2 つ以上あれば、最初の 1 行だけを残して削除します。</p></article>
-<article id="CsvFilter"><h3>この列で絞り込む<kbd>Ctrl+Shift+L</kbd></h3><p>この列の値を選んで、合う行だけを表示します。ほかの行は隠れるだけで、消えません。</p></article>
-<article id="CsvFilterValue"><h3>このセルと同じ値の行だけを表示</h3><p>この列が、いまのセルと同じ値の行だけを表示します。ほかの行は消えません。</p></article>
+<article id="CsvFilter"><h3>この列で絞り込む<kbd>Ctrl+Shift+L</kbd></h3><p>この列の値を選んで、合う行だけを表示します。ほかの行は隠れるだけで、消えません。</p><details><summary>画像を見る</summary><img src="img/help/csvfilter.png" width="320" height="505" loading="lazy" alt="「この列で絞り込む」の画面"></details></article>
+<article id="CsvFilterValue"><h3>このセルと同じ値の行だけを表示</h3><p>この列が、いまの<a class="w" href="#w-セル" title="表の、1 つ 1 つのマスです。">セル</a>と同じ値の行だけを表示します。ほかの行は消えません。</p></article>
 <article id="CsvFilterAgain"><h3>絞り込みをかけ直す</h3><p>値を書き換えた後に、同じ条件で表示し直します。</p></article>
 <article id="CsvFilterOff"><h3>すべての絞り込みを解除</h3><p>隠した行を、すべて表示に戻します。</p></article>
 <article id="CsvInsCol"><h3>左に空の列を挿入</h3><p>いまの列の左に、空の列を 1 つ足します。</p></article>
@@ -283,17 +341,20 @@ kbd{margin-left:12px;padding:2px 8px;font:13px/1.5 inherit;font-family:inherit;b
 <article id="CsvFitCol"><h3>この列の幅を内容に合わせる</h3><p>いまの列の幅を、いちばん長い値に合わせます。</p></article>
 <article id="CsvFitAll"><h3>すべての列の幅を内容に合わせる</h3><p>すべての列の幅を、それぞれのいちばん長い値に合わせます。</p></article>
 <article id="CsvAutoWidth"><h3>この列の幅を自動に戻す</h3><p>いまの列の幅を、自動で決まる幅に戻します。</p></article>
-<article id="CsvToComma"><h3>カンマ区切りに変換</h3><p>区切りの文字を「,」に書き換えます。値に「,」があれば、引用符で囲みます。</p></article>
-<article id="CsvToTab"><h3>タブ区切りに変換</h3><p>区切りの文字をタブに書き換えます。</p></article>
-<article id="CsvToSemi"><h3>セミコロン区切りに変換</h3><p>区切りの文字を「;」に書き換えます。</p></article>
-<article id="CsvToSpace"><h3>スペース区切りに変換</h3><p>区切りの文字をスペースに書き換えます。値にスペースがあれば、引用符で囲みます。</p></article>
-<article id="CsvQuote"><h3>全セルを引用符で囲む</h3><p>すべての値を「&quot;」で囲みます。</p></article>
-<article id="CsvUnquote"><h3>不要な引用符を外す</h3><p>囲まなくてもよい値の「&quot;」を外します。</p></article>
-<article id="json"><h3>JSON に変換して開く</h3><p>表を JSON (データの書き方の 1 つ) にして、新しいタブに出します。1 行目を項目の名前に使います。</p></article>
-<article id="markdown"><h3>Markdown の表としてコピー</h3><p>表を Markdown の書き方にして、クリップボードに入れます。</p></article>
+<article id="CsvToComma" class="adv"><h3>カンマ区切りに変換<small>上級者向け</small></h3><p>区切りの文字を「,」に書き換えます。値に「,」があれば、<a class="w" href="#w-引用符" title="値を囲む「&quot;」です。値の中に「,」や改行があっても、1 つの値だとわかるようにします。">引用符</a>で囲みます。</p></article>
+<article id="CsvToTab" class="adv"><h3>タブ区切りに変換<small>上級者向け</small></h3><p>区切りの文字をタブに書き換えます。</p></article>
+<article id="CsvToSemi" class="adv"><h3>セミコロン区切りに変換<small>上級者向け</small></h3><p>区切りの文字を「;」に書き換えます。</p></article>
+<article id="CsvToSpace" class="adv"><h3>スペース区切りに変換<small>上級者向け</small></h3><p>区切りの文字をスペースに書き換えます。値にスペースがあれば、<a class="w" href="#w-引用符" title="値を囲む「&quot;」です。値の中に「,」や改行があっても、1 つの値だとわかるようにします。">引用符</a>で囲みます。</p></article>
+<article id="CsvQuote" class="adv"><h3>全セルを引用符で囲む<small>上級者向け</small></h3><p>すべての値を「&quot;」で囲みます。</p></article>
+<article id="CsvUnquote" class="adv"><h3>不要な引用符を外す<small>上級者向け</small></h3><p>囲まなくてもよい値の「&quot;」を外します。</p></article>
+<article id="json" class="adv"><h3>JSON に変換して開く<small>上級者向け</small></h3><p>表を <a class="w" href="#w-JSON" title="プログラムどうしでデータを受け渡すときの、書き方の 1 つです。{ } と [ ] を使います。">JSON</a> (データの書き方の 1 つ) にして、新しいタブに出します。1 行目を項目の名前に使います。</p></article>
+<article id="markdown" class="adv"><h3>Markdown の表としてコピー<small>上級者向け</small></h3><p>表を <a class="w" href="#w-Markdown" title="「# 見出し」「- 箇条書き」のように、簡単な記号で見出しや表を書く方法です。「表示 &gt; ブラウザープレビュー」で、仕上がりを見られます。">Markdown</a> の書き方にして、<a class="w" href="#w-クリップボード" title="コピーや切り取りをした文字を、パソコンが一時的に覚えておく場所です。貼り付けると、ここから文字が出ます。">クリップボード</a>に入れます。</p></article>
 </section>
 </div></main>
 <script>
 var q=document.getElementById("q"),n=document.getElementById("n"),A=[].slice.call(document.querySelectorAll("article")),S=[].slice.call(document.querySelectorAll("section")),f=function(s){return s.normalize("NFKC").toLowerCase()},T=A.map(function(a){return f(a.textContent+" "+a.parentNode.firstChild.textContent)});
-q.oninput=function(){var w=f(q.value).split(/\s+/).filter(Boolean),k=0;A.forEach(function(a,i){var ok=w.every(function(x){return T[i].indexOf(x)>=0});a.hidden=!ok;k+=ok});S.forEach(function(s){s.hidden=!s.querySelector("article:not([hidden])")});n.textContent=w.length?(k?k+" 件":"見つかりません。別の言葉で探してください。"):""};
+var c=document.getElementById("a");q.oninput=c.onchange=function(){var w=f(q.value).split(/\s+/).filter(Boolean),k=0;A.forEach(function(a,i){var ok=w.every(function(x){return T[i].indexOf(x)>=0});ok=ok&&(c.checked||a.className!="adv");a.hidden=!ok;k+=ok});S.forEach(function(s){s.hidden=!s.querySelector("article:not([hidden])")});n.textContent=w.length?(k?k+" 件":"見つかりません。別の言葉で探してください。"):""};
+// 隠れている説明へつなぐときは、絞り込みを外す
+function open_(){var a=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(a&&a.hidden){q.value="";c.checked=true;q.oninput();a.scrollIntoView()}}
+addEventListener("hashchange",open_);
 </script></body></html>
