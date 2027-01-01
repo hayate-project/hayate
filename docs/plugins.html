@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hayate プラグインの作り方</title><meta name="description" content="テキストエディター Hayate のプラグインを、JavaScript か Rust で作る手順と、そのまま動く例、使える機能の一覧です。"><link rel="icon" href="img/icon.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.8 "BIZ UDPGothic","Yu Gothic UI","Hiragino Sans",sans-serif;color:#111a24;background:#fff}a{color:#0b4fc4}
+header{padding:28px clamp(16px,5vw,64px);background:#e2efff}header h1{margin:0 0 4px;font-size:30px;line-height:1.3}header p{margin:0;max-width:46em}
+main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1200px;margin:0 auto;padding:28px clamp(16px,5vw,64px) 80px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;display:grid}nav a{padding:5px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+h2{margin:0 0 8px;font-size:23px;line-height:1.4}section{margin-bottom:52px;scroll-margin-top:16px}h3{margin:28px 0 4px;font-size:17px;scroll-margin-top:16px}p,ul,ol{margin:8px 0;max-width:46em}ul,ol{padding-left:1.5em}li{margin:4px 0}
+code{padding:2px 6px;font:14px/1.7 Consolas,"BIZ UDGothic",monospace;background:#f1f4f8;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:4px 0 14px;padding:14px 16px;overflow-x:auto;background:#f1f4f8;border-radius:6px;font:14px/1.7 Consolas,"BIZ UDGothic",monospace;tab-size:2}pre:focus-visible{outline:3px solid #0b4fc4}.f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;color:#45515e}
+button{padding:4px 12px;font:inherit;color:#0b4fc4;background:#fff;border:1px solid #6b7785;border-radius:4px;cursor:pointer}button:hover{background:#e2efff}button:focus-visible{outline:3px solid #0b4fc4;outline-offset:1px}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{padding:8px 16px 8px 0;text-align:left;vertical-align:top;border-top:1px solid #d5dce4}thead th{border-top:0;font-size:14px;color:#45515e}td:first-child{min-width:13em}
+.warn{padding:12px 16px;background:#fff1d6;border-radius:6px}img{display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d5dce4}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none}td:first-child{min-width:9em}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>Hayate プラグインの作り方</h1><p>Hayate のメニューに、自分で作った機能を足す方法です。JavaScript なら、準備するものは Hayate だけです。<a href="help.html">ヘルプへ</a>　<a href="./">紹介ページへ</a></p></header>
+<main><nav aria-label="目次"><a href="#which">先に、どれで作るかを決める</a><a href="#first">最初の 1 つを作る</a><a href="#samples">そのまま動く例</a><a href="#json">plugin.json の書き方</a><a href="#api">JavaScript で使える機能</a><a href="#window">窓に置ける部品</a><a href="#rust">Rust で作る</a><a href="#trouble">うまく動かないとき</a><a href="#share">人に渡す、もらって入れる</a></nav><div>
+
+<section id="which"><h2>先に、どれで作るかを決める</h2>
+<div class="t"><table><thead><tr><th>したいこと</th><th>向いているもの</th></tr></thead><tbody>
+<tr><td>決まった操作をくり返す</td><td>マクロ。プラグインを作らなくても、<a href="help.html">操作の記録</a>だけで済みます</td></tr>
+<tr><td>メニューに機能を足す、保存のたびに動かす、入力の窓を出す</td><td><b>JavaScript のプラグイン</b>。迷ったらこれです</td></tr>
+<tr><td>重い計算をする、Windows の機能を直接使う</td><td><a href="#rust">Rust のプラグイン</a>。Rust を入れて、組み立てる作業が要ります</td></tr>
+</tbody></table></div>
+<p>C++ と C# でも作れる仕組みですが、必要な開発キットはまだ公開していません。</p>
+<p>このページは、JavaScript の基本 (変数、関数、<code>if</code>) を知っている人向けです。初めての人も、次の手順と例をそのまま写せば動かせます。</p></section>
+
+<section id="first"><h2>最初の 1 つを作る</h2>
+<p>選んだ文字を「」で囲むプラグインを作ります。</p>
+<ol><li>「プラグイン &gt; 新しいプラグインを作る」を選び、「JavaScript」を選びます
+<img src="img/plugnew.png" alt="「新しいプラグイン」の窓。JavaScript と Rust が並んでいる" loading="lazy"></li>
+<li>名前に <code>kakko</code> と入れて、OK を押します。名前に使えるのは、小文字の英数字と「-」です</li>
+<li><code>main.js</code> が開きます。中身を全部消して、次のように書き、Ctrl+S で保存します
+<div class="f"><span>main.js</span></div><pre data-f="kakko/main.js">hayate.commands.register('hello', () =&gt; {
+  const s = hayate.editor.selection;     // 選んである文字
+  hayate.editor.insert('「' + s + '」');  // 選んだ所を、この文字に置き換える
+});</pre></li>
+<li>「プラグイン &gt; 再読み込み」を選びます。書き換えたら、毎回これを行います</li>
+<li>文書で文字を選んでから、「プラグイン &gt; kakko: 選択文字数を表示」を選びます。選んだ文字が「」で囲まれたら成功です</li></ol>
+<p>メニューの名前は、同じフォルダーの <code>plugin.json</code> で変えます。「プラグイン &gt; プラグインのフォルダーを開く」で、<code>kakko</code> のフォルダーの中にあります。</p>
+<div class="f"><span>plugin.json</span></div><pre data-f="kakko/plugin.json">{
+  "id": "kakko",
+  "name": "カギカッコ",
+  "version": "1.0",
+  "main": "main.js",
+  "commands": [ { "id": "hello", "title": "カギカッコで囲む", "key": "Ctrl+Alt+K" } ]
+}</pre>
+<h3>2 つのファイルのつながり</h3>
+<ul><li><code>plugin.json</code> は、名前とメニューの項目を Hayate に伝えるファイルです</li><li><code>main.js</code> は、動きを書くファイルです</li><li><code>commands</code> の <code>"id": "hello"</code> と、<code>register('hello', …)</code> の名前が同じなので、メニューを選ぶとその関数が動きます</li></ul></section>
+
+<section id="samples"><h2>そのまま動く例</h2>
+<p>どれも「新しいプラグインを作る」でその名前のプラグインを作り、2 つのファイルの中身を置き換えて、「再読み込み」を選ぶと動きます。</p>
+
+<h3>入力の窓を出して、文面を作る (名前: letter)</h3>
+<p>宛先と用件を尋ねて、お礼の文面を新しいタブに作ります。</p>
+<img src="img/pluginput.png" alt="宛先と用件の入力欄、「敬具を付ける」のチェックが並んだ窓" loading="lazy">
+<div class="f"><span>plugin.json</span></div><pre data-f="letter/plugin.json">{
+  "id": "letter",
+  "name": "お礼の文面",
+  "version": "1.0",
+  "main": "main.js",
+  "commands": [ { "id": "make", "title": "お礼の文面を作る..." } ]
+}</pre>
+<div class="f"><span>main.js</span></div><pre data-f="letter/main.js">hayate.commands.register('make', async () =&gt; {
+  const r = await hayate.ui.form({
+    title: 'お礼の文面',
+    ok: '作る',
+    fields: [
+      { id: 'to', label: '宛先の名前', type: 'text' },
+      { id: 'what', label: '用件', type: 'combo', items: ['ご来社', 'ご注文', 'お見積り'], value: 'ご来社', editable: true },
+      { id: 'end', label: '「敬具」を付ける', type: 'check', value: true },
+    ],
+  });
+  if (!r) return;  // キャンセルが押された
+  hayate.editor.newFile(`${r.to} 様\n\nこのたびは${r.what}いただき、ありがとうございました。\n${r.end ? '\n敬具\n' : ''}`);
+});</pre>
+
+<h3>保存するたびに、文字数を記録する (名前: count-log)</h3>
+<p>保存のたびに、日時、ファイルの名前、文字数を 1 行ずつ書きためます。<code>activation</code> に <code>"save"</code> と書くと、メニューを選ばなくても、保存したときに動き始めます。</p>
+<div class="f"><span>plugin.json</span></div><pre data-f="count-log/plugin.json">{
+  "id": "count-log",
+  "name": "文字数の記録",
+  "version": "1.0",
+  "main": "main.js",
+  "activation": ["save"],
+  "commands": [ { "id": "show", "title": "文字数の記録を見る" } ]
+}</pre>
+<div class="f"><span>main.js</span></div><pre data-f="count-log/main.js">const two = n =&gt; String(n).padStart(2, '0');
+
+hayate.on('save', e =&gt; {
+  if (e.name !== hayate.editor.info().name) return;  // 見えていない文書の保存は数えない
+  const n = [...hayate.editor.getText().replace(/\s/g, '')].length;  // 空白と改行は数えない
+  const d = new Date();
+  const day = `${d.getFullYear()}/${two(d.getMonth() + 1)}/${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+  const old = hayate.fs.readText('log.txt') || '';  // まだないときは null が返る
+  hayate.fs.writeText('log.txt', old + `${day}\t${e.name}\t${n}\n`);
+});
+
+hayate.commands.register('show', () =&gt; {
+  if (hayate.fs.exists('log.txt')) hayate.editor.open(hayate.fs.path('log.txt'));
+  else hayate.ui.status('まだ記録がありません');
+});</pre>
+
+<h3>見出しの一覧を窓に出す (名前: headings)</h3>
+<p>「#」「■」「●」で始まる行を一覧にします。行をダブルクリックすると、本文のその行へ移ります。</p>
+<img src="img/plugwindow.png" alt="行の番号と見出しが並んだ窓" loading="lazy">
+<div class="f"><span>plugin.json</span></div><pre data-f="headings/plugin.json">{
+  "id": "headings",
+  "name": "見出しの一覧",
+  "version": "1.0",
+  "main": "main.js",
+  "commands": [ { "id": "open", "title": "見出しの一覧を開く" } ]
+}</pre>
+<div class="f"><span>main.js</span></div><pre data-f="headings/main.js">hayate.commands.register('open', () =&gt; {
+  const rows = [];
+  hayate.editor.getText().split(/\r?\n/).forEach((s, i) =&gt; {
+    if (/^[#■●]/.test(s)) rows.push({ key: i + 1, cells: [i + 1, s] });
+  });
+  if (!rows.length) { hayate.ui.status('見出しがありません'); return; }
+
+  const w = hayate.ui.window({
+    title: '見出しの一覧', width: 420, height: 320,
+    layout: { type: 'list', id: 'list', multi: false, columns: [{ text: '行', width: 50, align: 'right' }, { text: '見出し', width: 320 }] },
+  });
+  w.get('list').setRows(rows);
+  w.get('list').on('open', e =&gt; document.selection.SetActivePoint(0, 1, Number(e.key)));  // 1 文字目、その行
+});</pre></section>
+
+<section id="json"><h2>plugin.json の書き方</h2>
+<p>文字コードは UTF-8 です。最後の項目の後に「,」を付けると、読み込めません。</p>
+<div class="t"><table><thead><tr><th>項目</th><th>意味</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>プラグインを区別する名前。必ず書きます。英数字と「-」「_」だけ、64 文字まで。フォルダーの名前とそろえます</td></tr>
+<tr><td><code>name</code></td><td>画面に出す名前</td></tr>
+<tr><td><code>version</code>、<code>description</code></td><td>「プラグインの管理」に出す、版と説明</td></tr>
+<tr><td><code>main</code></td><td>動かす JavaScript のファイル</td></tr>
+<tr><td><code>dll</code></td><td>Rust などで作った DLL。<code>main</code> と両方書いても、片方だけでもかまいません</td></tr>
+<tr><td><code>commands</code></td><td>メニューの項目。下の表の形で並べます。1 つなら「プラグイン」のメニューに直接、2 つ以上なら <code>name</code> の下にまとまって出ます</td></tr>
+<tr><td><code>activation</code></td><td>メニューを選ぶ前に動かし始めるきっかけ。<code>"startup"</code> (起動したとき) か、<a href="#events">出来事の名前</a>を並べます。書かなければ、メニューを選んだときに初めて読み込みます</td></tr>
+<tr><td><code>menu</code></td><td><code>"変換(&amp;H)"</code> のように書くと、「プラグイン」の中ではなく、メニューバーに独立したメニューを作ります</td></tr>
+</tbody></table></div>
+<h3>commands の 1 つ分</h3>
+<div class="t"><table><thead><tr><th>項目</th><th>意味</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td><code>register</code> に書いた名前</td></tr>
+<tr><td><code>title</code></td><td>メニューに出す文字。窓を出すものは、最後に「...」を付ける決まりです</td></tr>
+<tr><td><code>key</code></td><td>キー。<code>"Ctrl+Alt+H"</code> の形です。使う人は「ツール &gt; キー割り当て」で変えられます</td></tr>
+<tr><td><code>help</code></td><td>ヘルプ (F1) と、メニューを指したときに出す説明</td></tr>
+<tr><td><code>hidden</code></td><td><code>true</code> にすると、メニューに出しません。キーとマクロからは使えます</td></tr>
+<tr><td><code>{ "text": "-" }</code></td><td>区切りの線</td></tr>
+</tbody></table></div></section>
+
+<section id="api"><h2>JavaScript で使える機能</h2>
+<p>「待つ」の印があるものは、終わるまで待つために <code>await</code> を付けて呼び、関数の頭に <code>async</code> を付けます。</p>
+<h3>文書</h3>
+<div class="t"><table><thead><tr><th>書き方</th><th>動き</th></tr></thead><tbody>
+<tr><td><code>hayate.editor.getText()</code></td><td>いまの文書の全文</td></tr>
+<tr><td><code>hayate.editor.setText(文字)</code></td><td>全文を置き換えます。Ctrl+Z で戻せます</td></tr>
+<tr><td><code>hayate.editor.selection</code></td><td>選んである文字。なければ空です</td></tr>
+<tr><td><code>hayate.editor.insert(文字)</code></td><td>カーソルの所に入れます。選んである文字があれば置き換えます</td></tr>
+<tr><td><code>hayate.editor.newFile(文字, 言語, 題)</code></td><td>新しいタブを作ります。言語と題は省けます</td></tr>
+<tr><td><code>hayate.editor.open(場所, 行)</code></td><td>ファイルを開きます。行は省けます</td></tr>
+<tr><td><code>hayate.editor.info()</code></td><td><code>path</code> (保存前は <code>null</code>)、<code>name</code>、<code>lang</code>、<code>modified</code>、<code>lines</code> が入ったもの</td></tr>
+<tr><td><code>document.selection.SetActivePoint(0, 桁, 行)</code></td><td>カーソルを動かします。桁と行は 1 から数えます。マクロで使う <code>document</code> と <code>editor</code> は、プラグインでも使えます</td></tr>
+</tbody></table></div>
+<h3>画面に出す、尋ねる</h3>
+<div class="t"><table><thead><tr><th>書き方</th><th>動き</th></tr></thead><tbody>
+<tr><td><code>hayate.ui.status(文字)</code></td><td>画面の下に、短く知らせます</td></tr>
+<tr><td><code>hayate.ui.message(文字)</code> 待つ</td><td>知らせの窓を出します</td></tr>
+<tr><td><code>hayate.ui.confirm(文字)</code> 待つ</td><td>「はい」なら <code>true</code>、「いいえ」なら <code>false</code></td></tr>
+<tr><td><code>hayate.ui.prompt(文字, 初めの値)</code> 待つ</td><td>1 行の文字を尋ねます。キャンセルなら何も返りません</td></tr>
+<tr><td><code>hayate.ui.pick([項目, …])</code> 待つ</td><td>一覧から選んでもらいます。選んだ番号 (0 から) が返り、キャンセルなら <code>-1</code> です</td></tr>
+<tr><td><code>hayate.ui.form({ title, ok, fields })</code> 待つ</td><td>いくつもの欄を 1 つの窓で尋ねます。<code>type</code> は <code>text</code>、<code>area</code> (何行も)、<code>number</code>、<code>password</code>、<code>combo</code> (候補から選ぶ)、<code>check</code>、<code>label</code> です</td></tr>
+<tr><td><code>hayate.ui.openFile()</code> <code>saveFile()</code> <code>folder()</code> 待つ</td><td>ファイルやフォルダーを選んでもらい、場所を返します。いくつも選べる <code>openFiles()</code> もあります</td></tr>
+<tr><td><code>hayate.ui.window({ … })</code></td><td>開いたままにできる窓を作ります。<a href="#window">窓に置ける部品</a></td></tr>
+<tr><td><code>hayate.notify({ title, text })</code></td><td>Windows の画面の隅に知らせます</td></tr>
+</tbody></table></div>
+<h3>ファイル</h3>
+<p>場所を <code>log.txt</code> のように短く書くと、そのプラグイン専用のフォルダーの中になります。<code>C:\…</code> と全部書けば、ほかの場所も使えます。JavaScript の中では「\」を <code>'C:\\メモ\\a.txt'</code> のように 2 つ重ねます。</p>
+<div class="t"><table><thead><tr><th>書き方</th><th>動き</th></tr></thead><tbody>
+<tr><td><code>hayate.fs.readText(場所)</code></td><td>中身を返します。ファイルがなければ <code>null</code></td></tr>
+<tr><td><code>hayate.fs.writeText(場所, 文字)</code></td><td>書きます。前の中身は消えます</td></tr>
+<tr><td><code>hayate.fs.exists(場所)</code></td><td>あれば <code>true</code></td></tr>
+<tr><td><code>hayate.fs.list(場所)</code></td><td>フォルダーの中身。1 つごとに <code>name</code>、<code>dir</code> (フォルダーか)、<code>size</code></td></tr>
+<tr><td><code>hayate.fs.copy(元, 先)</code> <code>move(元, 先)</code> <code>mkdir(場所)</code></td><td>写す、移す、フォルダーを作る</td></tr>
+<tr><td><code>hayate.fs.remove(場所)</code></td><td>消します。<b>ごみ箱には入りません</b>。フォルダーは、空のときだけ消せます</td></tr>
+<tr><td><code>hayate.fs.path(場所)</code></td><td>短い場所を、<code>C:\…</code> から始まる形に直します</td></tr>
+</tbody></table></div>
+<h3>そのほか</h3>
+<div class="t"><table><thead><tr><th>書き方</th><th>動き</th></tr></thead><tbody>
+<tr><td><code>hayate.commands.execute('SortAsc')</code></td><td>Hayate の機能を動かします。名前は、「マクロ &gt; 記録したマクロをコードで開く」で調べられます。操作を記録すると <code>ExecuteCommand("…")</code> の中に出ます</td></tr>
+<tr><td><code>hayate.addons.call('csv', 'csv.rows')</code></td><td>表で開いている CSV を、行ごとの値の並びで返します (20 万行まで)</td></tr>
+<tr><td><code>hayate.clipboard.write(文字)</code></td><td>クリップボードに入れます</td></tr>
+<tr><td><code>hayate.openUrl(住所)</code></td><td>Web ページをブラウザーで開きます</td></tr>
+<tr><td><code>hayate.secret.protect(文字)</code> <code>unprotect(文字)</code></td><td>この Windows の利用者だけが戻せる形に暗号化し、戻します。パスワードなどをファイルに書くときに使います</td></tr>
+<tr><td><code>hayate.include('a.js')</code></td><td>同じフォルダーの別のファイルを読み込みます。<code>import</code> と <code>require</code> は使えません</td></tr>
+<tr><td><code>setTimeout</code> <code>setInterval</code> <code>console.log</code></td><td>ブラウザーと同じです。<code>console.log</code> の文字は、下のパネルの出力に出ます</td></tr>
+</tbody></table></div>
+<p>インターネットと通信する機能 (<code>fetch</code> など) は、<code>hayate</code> にはありません。</p>
+<h3 id="events">出来事</h3>
+<p><code>hayate.on('save', e =&gt; { … })</code> のように書くと、そのたびに動きます。<code>e</code> には、その文書の <code>path</code>、<code>name</code>、<code>lang</code> が入ります。</p>
+<div class="t"><table><thead><tr><th>名前</th><th>起きるとき</th></tr></thead><tbody>
+<tr><td><code>open</code></td><td>ファイルを開いた</td></tr><tr><td><code>save</code></td><td>保存した</td></tr><tr><td><code>change</code></td><td>中身が変わった。何度も起きるので、重い処理は避けます</td></tr><tr><td><code>activate</code></td><td>タブを切り替えた</td></tr><tr><td><code>close</code></td><td>タブを閉じた</td></tr><tr><td><code>exit</code></td><td>Hayate を終える、または再読み込みをする (<code>e</code> は空)</td></tr>
+</tbody></table></div></section>
+
+<section id="window"><h2>窓に置ける部品</h2>
+<p><code>hayate.ui.window</code> の <code>layout</code> に書きます。<code>id</code> を付けておくと、<code>w.get('id')</code> で取り出して使えます。</p>
+<div class="t"><table><thead><tr><th>type</th><th>部品</th><th>主な使い方</th></tr></thead><tbody>
+<tr><td><code>list</code></td><td>表の形の一覧</td><td><code>columns</code> で列を決め、<code>setRows([{ key, cells: [ … ] }])</code> で行を入れます。選んだ行は <code>selected</code></td></tr>
+<tr><td><code>tree</code></td><td>開け閉めできる一覧</td><td><code>do('nodes', [{ key, text, children: [ … ] }])</code></td></tr>
+<tr><td><code>editor</code></td><td>文字を書く欄</td><td><code>text</code> で読み書きします。<code>readOnly: true</code> で読むだけになります</td></tr>
+<tr><td><code>html</code></td><td>HTML の表示</td><td><code>do('html', '&lt;p&gt;…&lt;/p&gt;')</code></td></tr>
+<tr><td><code>form</code></td><td>名前の付いた欄</td><td><code>rows: [{ id, label, value }]</code>。候補から選ぶ欄は <code>kind: 'combo', items: [ … ]</code></td></tr>
+<tr><td><code>bar</code></td><td>ボタンの列</td><td><code>do('items', [{ key, text }])</code>。押すと <code>click</code> が届きます</td></tr>
+<tr><td><code>label</code></td><td>文字</td><td><code>text</code>、<code>bold</code></td></tr>
+<tr><td><code>split</code></td><td>2 つに分ける</td><td><code>children</code> に 2 つ。<code>dir: 'v'</code> なら上下、<code>pos</code> は初めの幅</td></tr>
+<tr><td><code>stack</code></td><td>縦に並べる</td><td><code>children</code>。<code>dock: 'top'</code> か <code>'bottom'</code> で端に寄せ、残り 1 つが広がります</td></tr>
+<tr><td><code>tabs</code></td><td>タブで切り替える</td><td><code>pages: [{ id, text, type, … }]</code></td></tr>
+</tbody></table></div>
+<p>操作は <code>w.get('list').on('open', e =&gt; …)</code> のように受け取ります。<code>select</code> (選んだ)、<code>open</code> (ダブルクリックか Enter)、<code>change</code> (欄の中身が変わった)、<code>click</code> (ボタンを押した) があります。窓は <code>w.close()</code> で閉じ、閉じられると <code>w.on('closed', …)</code> に届きます。</p></section>
+
+<section id="rust"><h2>Rust で作る</h2>
+<p>Rust を使ったことがある人向けです。Hayate とは別のプロセスで動く DLL を作ります。</p>
+<ol><li><a href="https://rustup.rs">rustup.rs</a> から、64 ビット版の Rust を入れます</li>
+<li>「プラグイン &gt; 新しいプラグインを作る」で「Rust」を選び、名前を決めます。必要なファイルがそろい、<code>src\lib.rs</code> が開きます</li>
+<li>フォルダーの <code>build.cmd</code> を実行します。<code>plugin.json</code> の隣に DLL ができます</li>
+<li>「プラグイン &gt; 再読み込み」を選ぶと、メニューから使えます</li></ol>
+<div class="f"><span>src\lib.rs (ひな形の中心の部分)</span></div><pre data-rust>mod hayate;
+use hayate::*;
+
+struct Me;
+
+impl AddOn for Me {
+    fn start(&amp;self) -&gt; Result&lt;(), String&gt; {
+        host().define(Kind::Command, "hello")
+    }
+    fn command(&amp;self, _name: &amp;str) -&gt; Result&lt;(), String&gt; {
+        let n = host().text()?.chars().count();
+        host().status(&amp;format!("本文: {n} 文字"))
+    }
+}
+
+addon!(Me);</pre>
+<p><code>src\hayate.rs</code> は Hayate とつなぐ部品です。書き換えずに使います。使うものは <code>start</code> の中で登録します。</p>
+<div class="t"><table><thead><tr><th>作るもの</th><th>登録</th><th>動きを書く関数</th></tr></thead><tbody>
+<tr><td>メニューの項目</td><td><code>define(Kind::Command, "id")</code></td><td><code>command</code></td></tr>
+<tr><td>JavaScript から呼ぶ機能</td><td><code>define(Kind::Op, "my.count")</code></td><td><code>op</code></td></tr>
+<tr><td>出来事 (保存など)</td><td><code>define(Kind::Event, "save")</code></td><td><code>event</code></td></tr>
+</tbody></table></div>
+<ul><li><code>plugin.json</code> に <code>main</code> と <code>dll</code> の両方を書くと、画面は JavaScript、計算は Rust と分けられます。JavaScript からは <code>hayate.dll.call('my.count', { text })</code>、時間がかかるものは <code>await hayate.dll.job('my.count', { text })</code> で呼びます</li>
+<li><code>host().text()</code> は全文、<code>host().new_file(題, 文字)</code> は新しいタブ、<code>host().status(文字)</code> は画面の下の知らせです</li>
+<li>DLL が落ちても、Hayate と書きかけの文書は残ります。1 分に 3 回落ちると、「再読み込み」を選ぶまで止まります</li>
+<li>5 秒答えないと、止めるかどうかを使っている人に尋ねます。重い処理は <code>hayate.dll.job</code> で呼びます</li></ul></section>
+
+<section id="trouble"><h2>うまく動かないとき</h2>
+<div class="t"><table><thead><tr><th>起きたこと</th><th>確かめること</th></tr></thead><tbody>
+<tr><td>書き換えたのに変わらない</td><td>保存してから「プラグイン &gt; 再読み込み」を選びましたか</td></tr>
+<tr><td>メニューに出ない</td><td>「プラグイン &gt; プラグインの管理」を開きます。「エラー」なら、右の「説明」に理由が出ます。多いのは、<code>plugin.json</code> の「,」の過不足です。一覧にもなければ、フォルダーの場所が違います。<code>plugins\kakko\plugin.json</code> の形に置きます</td></tr>
+<tr><td>「コマンドが登録されていません」と出る</td><td><code>plugin.json</code> の <code>id</code> と、<code>register</code> の名前が同じか確かめます</td></tr>
+<tr><td>選んでも何も起きない</td><td>「表示 &gt; 結果・出力パネル」を開きます。エラーの内容と、起きた行が出ます。<code>console.log(値)</code> を書いておくと、途中の値も見られます</td></tr>
+<tr><td>キーが効かない</td><td>ほかの機能が同じキーを使っていないか、「ツール &gt; キー割り当て」で確かめます</td></tr>
+<tr><td>Hayate が止まったようになる</td><td>終わらない繰り返しがないか確かめます。「プラグインの管理」の「使う / 止める」で、そのプラグインを止められます</td></tr>
+</tbody></table></div></section>
+
+<section id="share"><h2>人に渡す、もらって入れる</h2>
+<p class="warn"><b>プラグインは、この PC のファイルを読み書きできます。</b>信頼できる人が作ったものだけを入れてください。</p>
+<h3>渡す</h3>
+<p>プラグインのフォルダーを、ZIP 形式で圧縮して渡します。Rust のものは <code>plugin.json</code> と DLL (<code>main.js</code> を使っていれば、それも) だけで足ります。パスワードや自分の名前が入っていないか、渡す前に確かめてください。</p>
+<h3>入れる</h3>
+<ol><li>ZIP を右クリックして「すべて展開」を選びます</li><li>「プラグイン &gt; プラグインのフォルダーを開く」を選びます</li><li>展開したフォルダーをそこへ入れます。フォルダーのすぐ下に <code>plugin.json</code> がある形にします</li><li>「プラグイン &gt; 再読み込み」を選びます</li></ol>
+<p>「インターネットから来た印」の付いた DLL は読み込みません。動かないときは、DLL を右クリックして「プロパティ」を開き、「許可する」に印を付けます。</p>
+<h3>決まり</h3>
+<p>自分で作ったプラグインは、無料でも有料でも配れます。「新しいプラグインを作る」でできるひな形も、自由に使えます。作者の名前を書く必要はありません。</p>
+<p>わからないことや不具合は、<a href="https://github.com/hayate-project/hayate/issues">問い合わせのページ</a>に書いてください。書いた内容は、誰でも読めます。</p></section>
+</div></main>
+<script>
+document.querySelectorAll("pre").forEach(function(p){p.tabIndex=0;var f=p.previousElementSibling,b=document.createElement("button");if(!f||f.className!="f"||!navigator.clipboard)return;b.type="button";b.textContent="コピー";b.onclick=function(){navigator.clipboard.writeText(p.textContent).then(function(){b.textContent="コピーしました"},function(){b.textContent="コピーできません"});setTimeout(function(){b.textContent="コピー"},2000)};f.appendChild(b)});
+</script></body></html>

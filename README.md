@@ -12,7 +12,7 @@
 - **検索と置換**: 正規表現、一致した行の抽出、フォルダーの中のファイルをまとめて検索・置換
 - **CSV**: 列をそろえた表示、セルの範囲選択と編集、オートフィルター、並べ替え
 - **同梱のアドオン**: SSH ターミナル、TODO の一覧
-- **プラグイン**: JavaScript、C++、C#、Rust で作れます
+- **プラグイン**: JavaScript か Rust で作れます ([作り方](https://hayate-project.github.io/hayate/plugins.html))
 
 ## 動く環境
 
