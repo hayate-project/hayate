@@ -119,9 +119,15 @@ footer span{margin-left:auto}
 <div><h3>編集</h3><p>複数のカーソル、矩形選択、クリップボードの履歴、折りたたみ、上下分割、単語の補完、スニペット。</p></div>
 <div><h3>Markdown</h3><p>箇条書きの続きや表の桁そろえを助け、横に並べたプレビューで確かめられます。</p></div>
 <div><h3>マクロとプラグイン</h3><p>キー操作の記録と再生、JavaScript のマクロ。プラグインは JavaScript、C++、C#、Rust で作れます。</p></div>
-<div><h3>メールと RSS</h3><p>振り分け、迷惑メールの判定、スレッド表示、全文検索を備えたアドオンです。</p></div>
+<div><h3>メールと RSS</h3><p>振り分け、迷惑メールの判定、スレッド表示、全文検索を備えたアドオンです。<a href="#import">ほかのメールソフトからの移行</a>もできます。</p></div>
 <div><h3>サーバーの作業</h3><p>SSH ターミナル、ファイル転送 (SFTP、SCP、FTPS、FTP)、ログの追尾。使わないアドオンは止められます。</p></div>
 </div></div></section>
+
+<section class="band" id="import"><div class="in">
+<h2>ほかのメールソフトからの移行</h2>
+<p class="lead">これまでのメールとアドレス帳を、メールの画面から取り込めます。元のファイルは変えません。</p>
+<table class="how"><tr><th>メール</th><td>メールの画面の「ファイル」メニューから「ほかのメールソフトから取り込む」を選びます。Outlook の .pst、.ost、.msg、Thunderbird などの mbox、.eml、.bmf を読めます。メールソフトの保存フォルダーを、そのまま選ぶこともできます</td></tr><tr><th>アドレス帳</th><td>「ファイル」メニューから「アドレス帳を取り込む」を選びます。vCard、CSV、LDIF、SQLite (abook.sqlite など)、Outlook の連絡先を読み、名前とメールアドレスを取り込みます</td></tr><tr><th>引き継ぐもの</th><td>フォルダー分け、添付、既読・フラグ・返信済みの印。すでにあるメールは省きます</td></tr><tr><th>引き継がないもの</th><td>予定、仕事、メモ</td></tr><tr><th>手順</th><td>先に、取り込み先のメールボックスを 1 つ作ります。元のメールソフトを終了してから、ファイルかフォルダーを選びます</td></tr><tr><th>ご注意</th><td>サーバーと同期している IMAP のメールボックスに取り込むと、取り込んだメールはサーバーにも保存されます。サーバーの空き容量をご確認ください</td></tr></table>
+</div></section>
 
 <section class="band soft"><div class="in two">
 <div><h2>書いたものを失わないために</h2><ul><li>保存は、新しい内容をディスクへ書き終えてから、元のファイルと入れ替えます。入れ替えられない場所では、控えを残してから上書きします</li><li>保存していない編集は、自動回復の控えから戻せます</li><li>世代を残すバックアップを設定できます</li></ul></div>
@@ -136,7 +142,7 @@ footer span{margin-left:auto}
 
 <section class="band blue" id="author"><div class="in me"><img src="img/icon.png" alt="Hayate のアイコン">
 <div><h2>作者：K.Sakurai <span style="white-space:nowrap">(Hayate Project)</span></h2>
-<p>10代の頃からフリーソフトを作り続けてきました。FM音源ドライバ、MMLコンパイラ、画像圧縮ツールなどを経て、業務システムやWebサービスの開発に携わってきました。86アセンブラ、C、C++、VB、Delphi、JavaScript、Java、PHPなど、さまざまな言語に触れ、現在はRustとAIによるバイブコーディングに落ち着いています。Hayate では「大きなファイルでも待たせない」「書いたものを失わない」ことを大切にしています。</p>
+<p>10代の頃からフリーソフトを作り続けてきました。FM音源ドライバ、MMLコンパイラ、画像圧縮ツールなどを経て、業務システムやWebサービスの開発に携わってきました。86アセンブラ、C、C++、VB、Delphi、JavaScript、Java、PHPなど、さまざまな言語を利用してきました。HayateはRustとAIによるバイブコーディングに落ち着いています。Hayate では「大きなファイルでも待たせない」「書いたものを失わない」ことを大切にしています。</p>
 <h3>経歴</h3>
 <dl><dt>現在</dt><dd>SaaS企業 代表取締役</dd><dt>以前</dt><dd>富士通系ディーラー：企業向けソフトウェア開発<br>小売業<br>ゲーム開発会社：アドベンチャーゲームの開発</dd><dt>10代</dt><dd>フリーソフト作者：FM音源ドライバ、MMLコンパイラ・プレイヤ、MIDIプレイヤ、画像圧縮・展開ツールを公開</dd></dl>
 <dl class="more"><dt>開発しているもの</dt><dd>Hayate</dd><dt>GitHub</dt><dd><a href="https://github.com/hayate-project">github.com/hayate-project</a></dd><dt>連絡先</dt><dd><a href="https://github.com/hayate-project/hayate/issues">Issues</a></dd></dl></div>
