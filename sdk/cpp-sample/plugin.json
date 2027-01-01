@@ -1,0 +1,10 @@
+{
+  "id": "cpp-sample",
+  "name": "C++ の見本",
+  "version": "1.0",
+  "description": "C++ の DLL だけで作るアドオンの見本",
+  "dll": "cpp-sample.dll",
+  "api": 1,
+  "commands": [{ "id": "count", "title": "C++ の見本: 文字数を数える" }],
+  "activation": []
+}

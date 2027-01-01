@@ -1,0 +1,10 @@
+{
+  "id": "cs-sample",
+  "name": "C# の見本",
+  "version": "1.0",
+  "description": "C# の DLL だけで作るアドオンの見本",
+  "dll": "cs-sample.dll",
+  "api": 1,
+  "commands": [{ "id": "words", "title": "C# の見本: よく使われている語" }],
+  "activation": []
+}

@@ -1,0 +1,437 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Hayate</name>
+    </assembly>
+    <members>
+        <member name="T:Hayate.AddOn">
+            <summary>アドオンの入り口。DLL の中に、これを継いだ公開クラスを 1 つ置く。</summary>
+        </member>
+        <member name="F:Hayate.AddOn.ApiVersion">
+            <summary>plugin.json の "api" に書く番号。</summary>
+        </member>
+        <member name="M:Hayate.AddOn.Start">
+            <summary>読み込まれたとき、画面のスレッドで 1 度呼ばれる。機能をここで登録する。</summary>
+        </member>
+        <member name="M:Hayate.AddOn.Close">
+            <summary>終了や再読み込みのときに呼ばれる。スレッド・通信・ファイルをここで片付ける。</summary>
+        </member>
+        <member name="P:Hayate.AddOn.Host">
+            <summary>本体を使うための窓口。</summary>
+        </member>
+        <member name="T:Hayate.IAddOnHost">
+            <summary>アドオンが本体を使うための窓口。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.PathOf(System.String)">
+            <summary>相対パスは DataDir から数えて、絶対パスにする。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Command(System.String,System.Action,System.Func{System.Boolean})">
+            <summary>plugin.json の commands に書いたコマンドの中身。例外は、利用者に理由を示して止まる。on が true の間は、メニューに印が付く。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Op(System.String,System.Func{System.Collections.Generic.Dictionary{System.String,System.Object},System.Object})">
+            <summary>スクリプトから hayate.dll.call(name, 引数) / hayate.dll.job(name, 引数) で呼ぶ機能。call は画面のスレッド、job は裏のスレッドで動く。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Part(System.String,System.Func{Hayate.PartSite,System.Collections.Generic.Dictionary{System.String,System.Object},Hayate.AddOnPart})">
+            <summary>窓の layout に { type: 種類 } と書いて置ける部品。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Rows(System.String,System.Func{System.Collections.Generic.Dictionary{System.String,System.Object},Hayate.RowSource,Hayate.RowSource})">
+            <summary>一覧に出す行の並び。スクリプトからは list.do(name, 引数)。2 つ目の引数は、いま出している並び。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Page(System.String,System.Func{System.String,System.String})">
+            <summary>HTML の表示欄に出す内容。スクリプトからは html.do(name, 値, { images })。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.On(System.String,System.Action{System.Collections.Generic.Dictionary{System.String,System.Object}})">
+            <summary>本体の出来事 (open save change close exit suspend notify) と、win.open で開いた窓の出来事 (win:番号) を受け取る。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Do(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>本体の機能を呼ぶ。名前と引数は、作り方のページの「DLL から呼ぶときの名前」。どのスレッドからでもよい。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Event(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>このアドオンのスクリプトと On に、出来事を知らせる。画面のスレッドで呼ぶ。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Post(System.Action)">
+            <summary>画面のスレッドで後から動かす。終了した後は何もしない。</summary>
+        </member>
+        <member name="M:Hayate.IAddOnHost.Fail(System.String)">
+            <summary>失敗を出力パネルと error.log に記録する。</summary>
+        </member>
+        <member name="P:Hayate.IAddOnHost.Id">
+            <summary>plugin.json の id。</summary>
+        </member>
+        <member name="P:Hayate.IAddOnHost.Dir">
+            <summary>アドオンのフォルダー。</summary>
+        </member>
+        <member name="P:Hayate.IAddOnHost.DataDir">
+            <summary>設定やデータの置き場所。アドオンごとに分かれている。</summary>
+        </member>
+        <member name="P:Hayate.IAddOnHost.Closed">
+            <summary>終了した後なら true。</summary>
+        </member>
+        <member name="P:Hayate.IAddOnHost.Window">
+            <summary>自分で作った窓の親にする窓。</summary>
+        </member>
+        <member name="T:Hayate.PartSite">
+            <summary>窓に置いた部品から見た、窓の側。</summary>
+        </member>
+        <member name="M:Hayate.PartSite.Send(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>部品の出来事をスクリプトに知らせる (win.get(id).on(type, ...))。</summary>
+        </member>
+        <member name="M:Hayate.PartSite.Status(System.String)">
+            <summary>窓の下の欄に出す。</summary>
+        </member>
+        <member name="M:Hayate.PartSite.Zoom(System.Int32)">
+            <summary>文字の大きさを変える。正なら大きく。</summary>
+        </member>
+        <member name="M:Hayate.PartSite.Menu(System.Collections.Generic.Dictionary{System.String,System.Object},System.Windows.Forms.Control,System.Func{System.Boolean})">
+            <summary>layout の menu に書いた右クリックのメニュー。なければ null。may が false を返す間は出さない。</summary>
+        </member>
+        <member name="P:Hayate.PartSite.Id">
+            <summary>layout に書いた id。</summary>
+        </member>
+        <member name="P:Hayate.PartSite.Window">
+            <summary>部品のある窓。</summary>
+        </member>
+        <member name="T:Hayate.AddOnPart">
+            <summary>アドオンが作る部品。</summary>
+        </member>
+        <member name="M:Hayate.AddOnPart.Do(System.String,System.Object,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>スクリプトの win.get(id).do(what, v, more)。</summary>
+        </member>
+        <member name="M:Hayate.AddOnPart.Focus">
+            <summary>入力を受け取れるようにする。</summary>
+        </member>
+        <member name="M:Hayate.AddOnPart.ApplySettings">
+            <summary>文字の大きさや色の設定が変わった。</summary>
+        </member>
+        <member name="M:Hayate.AddOnPart.Rescaled(System.Single)">
+            <summary>拡大率の違うモニターへ移った (scale は 1 = 100%)。中の部品の文字と寸法は、すでに同じ割合で変えてある。自分で描く部品は、ここで寸法を計算し直す。</summary>
+        </member>
+        <member name="P:Hayate.AddOnPart.Control">
+            <summary>窓に置くもの。</summary>
+        </member>
+        <member name="T:Hayate.IOwnColors">
+            <summary>色を自分で描く部品の印。本体は背景と文字の色を変えない。</summary>
+        </member>
+        <member name="T:Hayate.AddOnUi">
+            <summary>メッセージ・入力欄・窓。画面のスレッドで使う。</summary>
+        </member>
+        <member name="F:Hayate.AddOnUi.Host">
+            <summary>作るときに渡した窓口。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.#ctor(Hayate.IAddOnHost,System.String)">
+            <summary>name は、窓の題に使う。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Message(System.String,Hayate.AddOnWindow,System.String,System.String)">
+            <summary>icon は info / warning / error / question。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Warn(System.String,Hayate.AddOnWindow)">
+            <summary>注意の印が付いた知らせ。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Confirm(System.String,Hayate.AddOnWindow,System.Boolean,System.String,System.String)">
+            <summary>はい・いいえ。safe なら「いいえ」が最初に選ばれている。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Choose(System.String,Hayate.AddOnWindow,System.Boolean,System.Boolean,System.String)">
+            <summary>はい・いいえ・キャンセル。キャンセルは null。cancel が false なら、はい・いいえだけ。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Prompt(System.String,System.String,Hayate.AddOnWindow,System.String)">
+            <summary>1 行の入力。やめたら null。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Pick(System.Collections.Generic.IEnumerable{System.String},Hayate.AddOnWindow,System.String,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>一覧から 1 つ選ぶ。やめたら -1。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Form(System.String,System.Int32,System.Collections.Generic.IEnumerable{System.Collections.Generic.Dictionary{System.String,System.Object}},Hayate.AddOnWindow,System.String)">
+            <summary>項目を並べた入力画面。やめたら null。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.OpenFiles(System.String,System.String,Hayate.AddOnWindow,System.Boolean)">
+            <summary>開くファイルを選ぶ。やめたら null。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.SaveFile(System.String,System.String,System.String,Hayate.AddOnWindow)">
+            <summary>保存する場所を選ぶ。やめたら null。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Folder(System.String,Hayate.AddOnWindow)">
+            <summary>フォルダーを選ぶ。やめたら null。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Notify(System.String,System.String,System.String)">
+            <summary>画面の隅に知らせる。押されたら Host.On("notify") に key が届く。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Text(System.String,System.String,System.String,System.String)">
+            <summary>Form に並べる、1 行の欄。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Area(System.String,System.String,System.String,System.Int32)">
+            <summary>Form に並べる、何行も書ける欄。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Number(System.String,System.String,System.Double)">
+            <summary>Form に並べる、数の欄。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Check(System.String,System.String,System.Boolean)">
+            <summary>Form に並べる、印を付ける欄。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Combo(System.String,System.String,System.Collections.Generic.IEnumerable{System.String},System.String,System.Boolean)">
+            <summary>Form に並べる、候補から選ぶ欄。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Note(System.String,System.Int32)">
+            <summary>Form に並べる、説明の文。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Item(System.String,System.String,System.String)">
+            <summary>窓のメニューの項目。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Menu(System.String,System.Collections.Generic.Dictionary{System.String,System.Object}[])">
+            <summary>窓のメニュー。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Tool(System.String,System.String,System.String,System.String)">
+            <summary>窓のツールバーのボタン。icon は "E715" の形。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Try(System.Action,Hayate.AddOnWindow)">
+            <summary>失敗したら、理由を出す。</summary>
+        </member>
+        <member name="M:Hayate.AddOnUi.Run(System.Func{System.Threading.Tasks.Task},System.Func{Hayate.AddOnWindow})">
+            <summary>待ちながら進む処理を始める。await の後も画面のスレッドで続く。</summary>
+        </member>
+        <member name="P:Hayate.AddOnUi.Line">
+            <summary>窓のメニューの区切りの線。</summary>
+        </member>
+        <member name="T:Hayate.AddOnWindow">
+            <summary>アドオンの窓。</summary>
+        </member>
+        <member name="F:Hayate.AddOnWindow.Id">
+            <summary>窓の番号。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.#ctor(Hayate.IAddOnHost,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>spec は JavaScript の hayate.ui.window と同じ形 (title width height menu toolbar layout status)。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.On(System.String,System.Action{System.Collections.Generic.Dictionary{System.String,System.Object}})">
+            <summary>type は command closing closed と、部品の出来事。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.Command(System.Action{System.String})">
+            <summary>メニューとツールバーが選ばれた。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.Get(System.String)">
+            <summary>部品を取り出す。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.Close">
+            <summary>閉じる。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.Focus">
+            <summary>手前に出す。</summary>
+        </member>
+        <member name="M:Hayate.AddOnWindow.Do(System.String,System.Object)">
+            <summary>窓の操作。</summary>
+        </member>
+        <member name="P:Hayate.AddOnWindow.Closed">
+            <summary>閉じた後なら true。</summary>
+        </member>
+        <member name="P:Hayate.AddOnWindow.Title">
+            <summary>窓の題。</summary>
+        </member>
+        <member name="P:Hayate.AddOnWindow.Status">
+            <summary>窓の下の欄の文字。</summary>
+        </member>
+        <member name="P:Hayate.AddOnWindow.Dirty">
+            <summary>閉じる前に closing で確かめる内容があるか。</summary>
+        </member>
+        <member name="T:Hayate.AddOnControl">
+            <summary>窓の中の部品。</summary>
+        </member>
+        <member name="F:Hayate.AddOnControl.Id">
+            <summary>layout に書いた id。</summary>
+        </member>
+        <member name="M:Hayate.AddOnControl.Do(System.String,System.Object,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>部品の操作。JavaScript の win.get(id).do(what, v, more) と同じ。</summary>
+        </member>
+        <member name="M:Hayate.AddOnControl.On(System.String,System.Action{System.Collections.Generic.Dictionary{System.String,System.Object}})">
+            <summary>この部品の出来事だけを受け取る。</summary>
+        </member>
+        <member name="M:Hayate.AddOnControl.Focus">
+            <summary>入力を受け取れるようにする。</summary>
+        </member>
+        <member name="M:Hayate.AddOnControl.SetRows(System.Collections.Generic.IEnumerable{Hayate.ListRow},System.Boolean)">
+            <summary>一覧の行を入れ替える。keep なら、選んだ行と位置を保つ。</summary>
+        </member>
+        <member name="M:Hayate.AddOnControl.SetRow(Hayate.ListRow)">
+            <summary>同じ Key の行を書き換える。</summary>
+        </member>
+        <member name="P:Hayate.AddOnControl.Text">
+            <summary>欄の文字。</summary>
+        </member>
+        <member name="P:Hayate.AddOnControl.Selected">
+            <summary>木とタブで選んでいるもの。</summary>
+        </member>
+        <member name="P:Hayate.AddOnControl.Picked">
+            <summary>一覧で選んでいる行。</summary>
+        </member>
+        <member name="P:Hayate.AddOnControl.Visible">
+            <summary>見せるか。</summary>
+        </member>
+        <member name="P:Hayate.AddOnControl.Checked">
+            <summary>印を付けるか。</summary>
+        </member>
+        <member name="P:Hayate.AddOnControl.Enabled">
+            <summary>使えるか。</summary>
+        </member>
+        <member name="T:Hayate.J">
+            <summary>引数や結果の入れ物 (D) から、値を取り出す。</summary>
+        </member>
+        <member name="M:Hayate.J.O(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>そのままの値。なければ null。</summary>
+        </member>
+        <member name="M:Hayate.J.S(System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.String)">
+            <summary>文字。</summary>
+        </member>
+        <member name="M:Hayate.J.I(System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.Int32)">
+            <summary>整数。</summary>
+        </member>
+        <member name="M:Hayate.J.B(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>はい・いいえ。</summary>
+        </member>
+        <member name="M:Hayate.J.A(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>並び。</summary>
+        </member>
+        <member name="M:Hayate.J.Ds(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>入れ物の並び。</summary>
+        </member>
+        <member name="M:Hayate.J.Ss(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>文字の並び。</summary>
+        </member>
+        <member name="M:Hayate.J.Parse(System.String)">
+            <summary>JSON を読む。</summary>
+        </member>
+        <member name="T:Hayate.ListRow">
+            <summary>一覧の 1 行。</summary>
+        </member>
+        <member name="F:Hayate.ListRow.Key">
+            <summary>行を区別する名前。</summary>
+        </member>
+        <member name="F:Hayate.ListRow.Bold">
+            <summary>太字。</summary>
+        </member>
+        <member name="F:Hayate.ListRow.Strike">
+            <summary>取り消し線。</summary>
+        </member>
+        <member name="F:Hayate.ListRow.Color">
+            <summary>文字の色。</summary>
+        </member>
+        <member name="F:Hayate.ListRow.Icon">
+            <summary>layout の icons の番号。なければ -1。</summary>
+        </member>
+        <member name="F:Hayate.ListRow.C">
+            <summary>列ごとの文字。</summary>
+        </member>
+        <member name="T:Hayate.RowSource">
+            <summary>一覧に出す行の並び。見えている行だけを作る。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Row(System.Int32)">
+            <summary>i 番目の行。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Key(System.Int32)">
+            <summary>i 番目の行の名前。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Find(System.String)">
+            <summary>名前から番号を探す。なければ -1。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Toggle(System.Int32,System.Int32)">
+            <summary>行 i の下を開閉する。want は 1=開く 0=閉じる -1=反対にする。並びが変わったら true。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Mark(System.Int32)">
+            <summary>開閉の印。0 以上なら、行の先頭を押すと開閉する。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Keys(System.Int32)">
+            <summary>行 i が表すもの全部。閉じた行は、中に隠れているものも含める。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Next(System.Int32)">
+            <summary>行 i の次に見るべき行。なければ -1。</summary>
+        </member>
+        <member name="M:Hayate.RowSource.Info">
+            <summary>一覧に出した後、スクリプトへ返す情報。</summary>
+        </member>
+        <member name="P:Hayate.RowSource.Count">
+            <summary>行の数。</summary>
+        </member>
+        <member name="P:Hayate.RowSource.Foldable">
+            <summary>左右のキーで開閉する。</summary>
+        </member>
+        <member name="T:Hayate.RowArray">
+            <summary>できている行をそのまま出す並び。</summary>
+        </member>
+        <member name="M:Hayate.RowArray.#ctor(Hayate.ListRow[])">
+            <summary>行を渡して作る。</summary>
+        </member>
+        <member name="M:Hayate.RowArray.Row(System.Int32)">
+            <summary>i 番目の行。</summary>
+        </member>
+        <member name="M:Hayate.RowArray.Key(System.Int32)">
+            <summary>i 番目の行の名前。</summary>
+        </member>
+        <member name="M:Hayate.RowArray.Find(System.String)">
+            <summary>名前から番号を探す。なければ -1。</summary>
+        </member>
+        <member name="M:Hayate.RowArray.Set(System.Int32,Hayate.ListRow)">
+            <summary>i 番目の行を入れ替える。</summary>
+        </member>
+        <member name="P:Hayate.RowArray.Count">
+            <summary>行の数。</summary>
+        </member>
+        <member name="T:Hayate.Ui">
+            <summary>自分で窓を作るときの、寸法と文字。</summary>
+        </member>
+        <member name="M:Hayate.Ui.Px(System.Int32)">
+            <summary>100% のときの寸法を、いまの拡大率の寸法にする。</summary>
+        </member>
+        <member name="P:Hayate.Ui.Font">
+            <summary>画面の部品の文字。いま操作している窓の拡大率に合わせた大きさ。</summary>
+        </member>
+        <member name="T:Hayate.Scaling">
+            <summary>画面の拡大率。</summary>
+        </member>
+        <member name="F:Hayate.Scaling.First">
+            <summary>起動したときの拡大率 (1 = 100%)。</summary>
+        </member>
+        <member name="M:Hayate.Scaling.Follow(System.Windows.Forms.Form)">
+            <summary>自分で作った窓を、拡大率に合わせて直すようにする。表示する前に 1 度呼ぶ。</summary>
+        </member>
+        <member name="P:Hayate.Scaling.Now">
+            <summary>いま操作している窓の拡大率。Ui.Px と Ui.Font は、これに合わせた値を返す。</summary>
+        </member>
+        <member name="T:Hayate.Theme">
+            <summary>Hayate の配色。</summary>
+        </member>
+        <member name="M:Hayate.Theme.Apply(System.Windows.Forms.Control)">
+            <summary>窓とその中の部品を、いまの配色にする。</summary>
+        </member>
+        <member name="F:Hayate.Theme.Back">
+            <summary>本文の背景。</summary>
+        </member>
+        <member name="F:Hayate.Theme.Fore">
+            <summary>本文の文字。</summary>
+        </member>
+        <member name="F:Hayate.Theme.Ui">
+            <summary>窓の背景。</summary>
+        </member>
+        <member name="F:Hayate.Theme.UiFore">
+            <summary>窓の文字。</summary>
+        </member>
+        <member name="F:Hayate.Theme.UiHot">
+            <summary>指している部品の背景。</summary>
+        </member>
+        <member name="F:Hayate.Theme.Border">
+            <summary>枠の線。</summary>
+        </member>
+        <member name="F:Hayate.Theme.Accent">
+            <summary>目立たせる色。</summary>
+        </member>
+        <member name="F:Hayate.Theme.Input">
+            <summary>入力欄の背景。</summary>
+        </member>
+        <member name="P:Hayate.Theme.Cur">
+            <summary>いまの配色。</summary>
+        </member>
+        <member name="T:Hayate.Glyph">
+            <summary>Windows 標準の記号の文字から、アイコンを作る。</summary>
+        </member>
+        <member name="M:Hayate.Glyph.Make(System.String,System.Int32,System.Drawing.Color)">
+            <summary>指定は "E715" または "E715:#1F6FC5"。</summary>
+        </member>
+        <member name="M:Hayate.Glyph.List(System.String[],System.Int32)">
+            <summary>いくつもまとめて作る。</summary>
+        </member>
+    </members>
+</doc>

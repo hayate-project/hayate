@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hayate プラグインの作り方</title><meta name="description" content="テキストエディター Hayate のプラグインを、JavaScript か Rust で作る手順と、そのまま動く例、使える機能の一覧です。"><link rel="icon" href="img/icon.png">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hayate プラグインの作り方</title><meta name="description" content="テキストエディター Hayate のプラグインを、JavaScript、C#、C++、Rust で作る手順と、そのまま動く例、使える機能の一覧です。"><link rel="icon" href="img/icon.png">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.8 "BIZ UDPGothic","Yu Gothic UI","Hiragino Sans",sans-serif;color:#111a24;background:#fff}a{color:#0b4fc4}
 header{padding:28px clamp(16px,5vw,64px);background:#e2efff}header h1{margin:0 0 4px;font-size:30px;line-height:1.3}header p{margin:0;max-width:46em}
@@ -14,15 +14,14 @@ button{padding:4px 12px;font:inherit;color:#0b4fc4;background:#fff;border:1px so
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none}td:first-child{min-width:9em}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><h1>Hayate プラグインの作り方</h1><p>Hayate のメニューに、自分で作った機能を足す方法です。JavaScript なら、準備するものは Hayate だけです。<a href="help.html">ヘルプへ</a>　<a href="./">紹介ページへ</a></p></header>
-<main><nav aria-label="目次"><a href="#which">先に、どれで作るかを決める</a><a href="#first">最初の 1 つを作る</a><a href="#samples">そのまま動く例</a><a href="#json">plugin.json の書き方</a><a href="#api">JavaScript で使える機能</a><a href="#window">窓に置ける部品</a><a href="#rust">Rust で作る</a><a href="#trouble">うまく動かないとき</a><a href="#share">人に渡す、もらって入れる</a></nav><div>
+<main><nav aria-label="目次"><a href="#which">先に、どれで作るかを決める</a><a href="#first">最初の 1 つを作る</a><a href="#samples">そのまま動く例</a><a href="#json">plugin.json の書き方</a><a href="#api">JavaScript で使える機能</a><a href="#window">窓に置ける部品</a><a href="#kit">開発キットを用意する</a><a href="#cs">C# で作る</a><a href="#cpp">C++ で作る</a><a href="#rust">Rust で作る</a><a href="#dll">DLL から呼ぶときの名前</a><a href="#trouble">うまく動かないとき</a><a href="#share">人に渡す、もらって入れる</a></nav><div>
 
 <section id="which"><h2>先に、どれで作るかを決める</h2>
 <div class="t"><table><thead><tr><th>したいこと</th><th>向いているもの</th></tr></thead><tbody>
 <tr><td>決まった操作をくり返す</td><td>マクロ。プラグインを作らなくても、<a href="help.html">操作の記録</a>だけで済みます</td></tr>
 <tr><td>メニューに機能を足す、保存のたびに動かす、入力の窓を出す</td><td><b>JavaScript のプラグイン</b>。迷ったらこれです</td></tr>
-<tr><td>重い計算をする、Windows の機能を直接使う</td><td><a href="#rust">Rust のプラグイン</a>。Rust を入れて、組み立てる作業が要ります</td></tr>
+<tr><td>重い計算をする、Windows の機能を直接使う</td><td>DLL のプラグイン。組み立てる作業が要ります。慣れた言語を選んでください。<a href="#cs">C#</a> は、Windows に入っているものだけで作れます。<a href="#cpp">C++</a> と <a href="#rust">Rust</a> は、コンパイラーを入れます</td></tr>
 </tbody></table></div>
-<p>C++ と C# でも作れる仕組みですが、必要な開発キットはまだ公開していません。</p>
 <p>このページは、JavaScript の基本 (変数、関数、<code>if</code>) を知っている人向けです。初めての人も、次の手順と例をそのまま写せば動かせます。</p></section>
 
 <section id="first"><h2>最初の 1 つを作る</h2>
@@ -133,7 +132,7 @@ hayate.commands.register('show', () =&gt; {
 <tr><td><code>name</code></td><td>画面に出す名前</td></tr>
 <tr><td><code>version</code>、<code>description</code></td><td>「プラグインの管理」に出す、版と説明</td></tr>
 <tr><td><code>main</code></td><td>動かす JavaScript のファイル</td></tr>
-<tr><td><code>dll</code></td><td>Rust などで作った DLL。<code>main</code> と両方書いても、片方だけでもかまいません</td></tr>
+<tr><td><code>dll</code></td><td>C#、C++、Rust で作った DLL。<code>main</code> と両方書いても、片方だけでもかまいません</td></tr>
 <tr><td><code>commands</code></td><td>メニューの項目。下の表の形で並べます。1 つなら「プラグイン」のメニューに直接、2 つ以上なら <code>name</code> の下にまとまって出ます</td></tr>
 <tr><td><code>activation</code></td><td>メニューを選ぶ前に動かし始めるきっかけ。<code>"startup"</code> (起動したとき) か、<a href="#events">出来事の名前</a>を並べます。書かなければ、メニューを選んだときに初めて読み込みます</td></tr>
 <tr><td><code>menu</code></td><td><code>"変換(&amp;H)"</code> のように書くと、「プラグイン」の中ではなく、メニューバーに独立したメニューを作ります</td></tr>
@@ -217,6 +216,102 @@ hayate.commands.register('show', () =&gt; {
 </tbody></table></div>
 <p>操作は <code>w.get('list').on('open', e =&gt; …)</code> のように受け取ります。<code>select</code> (選んだ)、<code>open</code> (ダブルクリックか Enter)、<code>change</code> (欄の中身が変わった)、<code>click</code> (ボタンを押した) があります。窓は <code>w.close()</code> で閉じ、閉じられると <code>w.on('closed', …)</code> に届きます。</p></section>
 
+<section id="kit"><h2>開発キットを用意する (C# と C++)</h2>
+<p>C# と C++ では、見本とつなぐ部品をまとめた開発キットを使います。JavaScript と Rust では要りません。</p>
+<ol><li><a href="hayate-sdk.zip">開発キット (hayate-sdk.zip)</a> をダウンロードします。中身は <a href="https://github.com/hayate-project/hayate/tree/main/sdk">GitHub</a> でも見られます</li>
+<li>ZIP を右クリックして「プロパティ」を開き、「許可する」に印を付けてから、「すべて展開」を選びます</li>
+<li>できた <code>sdk</code> のフォルダーの中に、自分のプラグインのフォルダーを作ります。次の例では <code>sdk\hello-cs</code> と <code>sdk\hello-cpp</code> です</li></ol>
+<p>少し大きな見本もあります。<code>sdk\build.cmd</code> を実行すると、<code>sdk</code> の隣の <code>bin\sdk</code> に、使える形でできます。見本は、有料のプラグインのもとにもできます。</p></section>
+
+<section id="cs"><h2>C# で作る</h2>
+<p>C# を使ったことがある人向けです。Windows に入っているコンパイラーで組み立てるので、ほかに入れるものはありません。このコンパイラーで使える文法は C# 5 までです。例は、行の先頭に番号を付けるプラグインです。</p>
+<p><code>sdk\hello-cs</code> に、次の 3 つのファイルを UTF-8 で作ります。</p>
+<div class="f"><span>hello.cs</span></div><pre data-f="hello-cs/hello.cs">using System;
+using System.Collections.Generic;
+using System.Linq;
+using Hayate;
+
+public class Hello : AddOn
+{
+    public override void Start()
+    {
+        Host.Command("number", Number);   // plugin.json の id と同じ名前
+    }
+
+    void Number()
+    {
+        string text = (string)Host.Do("ed.text", new Dictionary&lt;string, object&gt;());
+        string[] lines = text.Split('\n').Select((s, i) =&gt; (i + 1) + ": " + s).ToArray();
+        Host.Do("ed.setText", new Dictionary&lt;string, object&gt; { { "text", string.Join("\n", lines) } });
+    }
+}</pre>
+<div class="f"><span>plugin.json</span></div><pre data-f="hello-cs/plugin.json">{
+  "id": "hello-cs",
+  "name": "行の番号 (C#)",
+  "version": "1.0",
+  "dll": "hello-cs.dll",
+  "commands": [ { "id": "number", "title": "行の先頭に番号を付ける (C#)" } ]
+}</pre>
+<div class="f"><span>build.cmd</span></div><pre data-f="hello-cs/build.cmd">@echo off
+cd /d "%~dp0"
+"%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /platform:x64 /target:library /out:hello-cs.dll hello.cs /r:..\Hayate.dll /r:System.Core.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll
+pause</pre>
+<ol><li><code>build.cmd</code> をダブルクリックします。エラーが出ず、<code>hello-cs.dll</code> ができたら成功です</li>
+<li>「プラグイン &gt; プラグインのフォルダーを開く」を選び、<code>hello-cs</code> のフォルダーを写します</li>
+<li>「プラグイン &gt; 再読み込み」を選ぶと、メニューに出ます。作り直したときは、DLL を写して、また「再読み込み」を選びます</li></ol>
+<ul><li><code>AddOn</code> を継いだ <code>public</code> なクラスを、DLL の中に 1 つだけ置きます</li>
+<li><code>Hayate.dll</code> は、組み立てるときに参照するだけのものです。プラグインのフォルダーに入れると、動きません</li>
+<li>Visual Studio で作るときは、種類を「クラス ライブラリ (.NET Framework)」、対象を x64 にして、<code>Hayate.dll</code> を参照に足し、「ローカルにコピー」を False にします。使える機能の説明が、入力中に出ます</li>
+<li>窓は、Windows フォームで作れます。見本は <code>sdk\cs-sample</code> です</li></ul>
+<div class="t"><table><thead><tr><th>作るもの</th><th>Start の中に書くこと</th></tr></thead><tbody>
+<tr><td>メニューの項目</td><td><code>Host.Command("id", 関数)</code></td></tr>
+<tr><td>JavaScript から呼ぶ機能</td><td><code>Host.Op("my.count", a =&gt; 結果)</code></td></tr>
+<tr><td>出来事 (保存など)</td><td><code>Host.On("save", e =&gt; { … })</code></td></tr>
+</tbody></table></div>
+<p>時間のかかる処理は <code>Task.Run</code> などで裏に回し、画面に戻すときは <code>Host.Post(() =&gt; { … })</code> を使います。本体の機能は、<a href="#dll">DLL から呼ぶときの名前</a>で呼びます。</p></section>
+
+<section id="cpp"><h2>C++ で作る</h2>
+<p>C++ を使ったことがある人向けです。例は、C# と同じ、行の先頭に番号を付けるプラグインです。</p>
+<ol><li>コンパイラーの g++ を入れます。コマンド プロンプトで <code>winget install BrechtSanders.WinLibs.POSIX.UCRT</code> を実行し、終わったら Windows にサインインし直します</li>
+<li><code>sdk\hello-cpp</code> に、次の 3 つのファイルを UTF-8 で作ります</li></ol>
+<div class="f"><span>hello.cpp</span></div><pre data-f="hello-cpp/hello.cpp">#include "../hayate_addon.h"
+
+static const HayateHost* host;
+
+int HayateStart(const HayateHost* h) {
+    host = h;
+    return h-&gt;define(h-&gt;ctx, L"command", L"number");  // plugin.json の id と同じ名前
+}
+
+int HayateCall(const wchar_t*, const wchar_t*, const wchar_t*, HayateReply reply, void* user) {
+    std::wstring out;  // 結果か、失敗した理由
+    if (!hayate::call(host, L"ed.text", L"{}", out)) return hayate::answer(reply, user, out, 1);
+    std::wstring text = hayate::Json::parse(out.c_str()).text(), made = L"1: ";
+    int n = 1;
+    for (wchar_t c : text) {
+        made += c;
+        if (c == L'\n') made += std::to_wstring(++n) + L": ";
+    }
+    if (!hayate::call(host, L"ed.setText", L"{\"text\":" + hayate::quote(made) + L"}", out)) return hayate::answer(reply, user, out, 1);
+    return 0;
+}</pre>
+<div class="f"><span>plugin.json</span></div><pre data-f="hello-cpp/plugin.json">{
+  "id": "hello-cpp",
+  "name": "行の番号 (C++)",
+  "version": "1.0",
+  "dll": "hello-cpp.dll",
+  "commands": [ { "id": "number", "title": "行の先頭に番号を付ける (C++)" } ]
+}</pre>
+<div class="f"><span>build.cmd</span></div><pre data-f="hello-cpp/build.cmd">@echo off
+cd /d "%~dp0"
+g++ -O2 -std=c++17 -finput-charset=UTF-8 -shared -static -s -o hello-cpp.dll hello.cpp -luser32
+pause</pre>
+<p>組み立てて入れる手順は、<a href="#cs">C#</a> と同じです。</p>
+<ul><li>値は JSON の文字列でやり取りします。<code>hayate_addon.h</code> に、読み取る <code>Json::parse</code> と、文字列を JSON の形にする <code>quote</code> があります</li>
+<li>登録したものが使われると、どれも <code>HayateCall</code> に届きます。1 つ目の引数が種類 (<code>L"command"</code> など)、2 つ目が名前です。いくつも登録したときは、これで分けます</li>
+<li>例外を <code>HayateCall</code> の外に出さないでください</li>
+<li>JavaScript から呼ぶ機能、出来事、自分で描く部品の作り方は、<code>sdk\cpp-sample</code> と、ヘッダーの初めの説明にあります</li></ul></section>
+
 <section id="rust"><h2>Rust で作る</h2>
 <p>Rust を使ったことがある人向けです。Hayate とは別のプロセスで動く DLL を作ります。</p>
 <ol><li><a href="https://rustup.rs">rustup.rs</a> から、64 ビット版の Rust を入れます</li>
@@ -250,6 +345,36 @@ addon!(Me);</pre>
 <li>DLL が落ちても、Hayate と書きかけの文書は残ります。1 分に 3 回落ちると、「再読み込み」を選ぶまで止まります</li>
 <li>5 秒答えないと、止めるかどうかを使っている人に尋ねます。重い処理は <code>hayate.dll.job</code> で呼びます</li></ul></section>
 
+<section id="dll"><h2>DLL から呼ぶときの名前</h2>
+<p>C#、C++、Rust の DLL から、Hayate の機能を呼ぶときの名前と引数です。C# は <code>Host.Do("名前", 引数)</code>、C++ は <code>hayate::call(host, L"名前", 引数の JSON, out)</code>、Rust は <code>host().call("名前", 引数)</code> と書きます。</p>
+<div class="t"><table><thead><tr><th>名前</th><th>引数</th><th>動き</th></tr></thead><tbody>
+<tr><td><code data-op>ed.text</code></td><td>なし</td><td>いまの文書の全文</td></tr>
+<tr><td><code data-op>ed.setText</code></td><td>text</td><td>全文を置き換える</td></tr>
+<tr><td><code data-op>ed.new</code></td><td>text、lang、title</td><td>新しいタブを作る。lang と title は省ける</td></tr>
+<tr><td><code data-op>ed.open</code></td><td>path、line</td><td>ファイルを開く。line は省ける</td></tr>
+<tr><td><code data-op>ed.info</code></td><td>なし</td><td>path、name、lang、modified、lines</td></tr>
+<tr><td><code data-op>status</code></td><td>text</td><td>画面の下に短く知らせる</td></tr>
+<tr><td><code data-op>ui.message</code></td><td>text、title、icon、buttons</td><td>知らせや確認の窓。buttons は okcancel、yesno、yesnocancel。icon は warning、error、question。押したボタンが ok、yes、no、cancel で返る</td></tr>
+<tr><td><code data-op>ui.prompt</code></td><td>text、value</td><td>1 行の文字を尋ねる</td></tr>
+<tr><td><code data-op>ui.pick</code></td><td>items</td><td>一覧から選んでもらう。番号 (0 から) か、-1 が返る</td></tr>
+<tr><td><code data-op>ui.open</code></td><td>title、multi</td><td>開くファイルを選んでもらう。場所の並びが返る</td></tr>
+<tr><td><code data-op>ui.save</code></td><td>title、name</td><td>保存する場所を選んでもらう</td></tr>
+<tr><td><code data-op>ui.folder</code></td><td>title</td><td>フォルダーを選んでもらう</td></tr>
+<tr><td><code data-op>fs.read</code></td><td>path</td><td>ファイルの中身。なければ null</td></tr>
+<tr><td><code data-op>fs.write</code></td><td>path、text</td><td>ファイルに書く。前の中身は消える</td></tr>
+<tr><td><code data-op>fs.exists</code></td><td>path</td><td>あれば true</td></tr>
+<tr><td><code data-op>fs.list</code></td><td>path</td><td>フォルダーの中身。1 つごとに name、dir、size</td></tr>
+<tr><td><code data-op>fs.mkdir</code></td><td>path</td><td>フォルダーを作る</td></tr>
+<tr><td><code data-op>fs.remove</code></td><td>path</td><td>消す。ごみ箱には入らない</td></tr>
+<tr><td><code data-op>fs.copy</code></td><td>from、to</td><td>写す</td></tr>
+<tr><td><code data-op>fs.move</code></td><td>from、to</td><td>移す</td></tr>
+<tr><td><code data-op>clip</code></td><td>text</td><td>クリップボードに入れる</td></tr>
+<tr><td><code data-op>url</code></td><td>url</td><td>Web ページを開く</td></tr>
+<tr><td><code data-op>notify</code></td><td>title、text</td><td>Windows の画面の隅に知らせる</td></tr>
+<tr><td><code data-op>cmd</code></td><td>id</td><td>Hayate の機能を動かす。例は SortAsc</td></tr>
+</tbody></table></div>
+<p>選んである文字と、カーソルの所に入れる機能は、DLL からは使えません。要るときは、JavaScript の <code>main.js</code> を一緒に置き、<code>hayate.editor.selection</code> で取り出して、<code>hayate.dll.call</code> で DLL に渡します。</p></section>
+
 <section id="trouble"><h2>うまく動かないとき</h2>
 <div class="t"><table><thead><tr><th>起きたこと</th><th>確かめること</th></tr></thead><tbody>
 <tr><td>書き換えたのに変わらない</td><td>保存してから「プラグイン &gt; 再読み込み」を選びましたか</td></tr>
@@ -263,12 +388,12 @@ addon!(Me);</pre>
 <section id="share"><h2>人に渡す、もらって入れる</h2>
 <p class="warn"><b>プラグインは、この PC のファイルを読み書きできます。</b>信頼できる人が作ったものだけを入れてください。</p>
 <h3>渡す</h3>
-<p>プラグインのフォルダーを、ZIP 形式で圧縮して渡します。Rust のものは <code>plugin.json</code> と DLL (<code>main.js</code> を使っていれば、それも) だけで足ります。パスワードや自分の名前が入っていないか、渡す前に確かめてください。</p>
+<p>プラグインのフォルダーを、ZIP 形式で圧縮して渡します。DLL のものは <code>plugin.json</code> と DLL (<code>main.js</code> を使っていれば、それも) だけで足ります。パスワードや自分の名前が入っていないか、渡す前に確かめてください。</p>
 <h3>入れる</h3>
 <ol><li>ZIP を右クリックして「すべて展開」を選びます</li><li>「プラグイン &gt; プラグインのフォルダーを開く」を選びます</li><li>展開したフォルダーをそこへ入れます。フォルダーのすぐ下に <code>plugin.json</code> がある形にします</li><li>「プラグイン &gt; 再読み込み」を選びます</li></ol>
 <p>「インターネットから来た印」の付いた DLL は読み込みません。動かないときは、DLL を右クリックして「プロパティ」を開き、「許可する」に印を付けます。</p>
 <h3>決まり</h3>
-<p>自分で作ったプラグインは、無料でも有料でも配れます。「新しいプラグインを作る」でできるひな形も、自由に使えます。作者の名前を書く必要はありません。</p>
+<p>自分で作ったプラグインは、無料でも有料でも配れます。「新しいプラグインを作る」でできるひな形と、開発キットの見本も、自由に使えます。作者の名前を書く必要はありません。</p>
 <p>わからないことや不具合は、<a href="https://github.com/hayate-project/hayate/issues">問い合わせのページ</a>に書いてください。書いた内容は、誰でも読めます。</p></section>
 </div></main>
 <script>

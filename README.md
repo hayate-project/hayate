@@ -12,7 +12,7 @@
 - **検索と置換**: 正規表現、一致した行の抽出、フォルダーの中のファイルをまとめて検索・置換
 - **CSV**: 列をそろえた表示、セルの範囲選択と編集、オートフィルター、並べ替え
 - **同梱のアドオン**: SSH ターミナル、TODO の一覧
-- **プラグイン**: JavaScript か Rust で作れます ([作り方](https://hayate-project.github.io/hayate/plugins.html))
+- **プラグイン**: JavaScript、C#、C++、Rust で作れます ([作り方](https://hayate-project.github.io/hayate/plugins.html)、[開発キット](sdk))
 
 ## 動く環境
 
@@ -44,4 +44,4 @@ Windows 10 (バージョン 2004 以降) と Windows 11 の 64 ビット版
 
 Copyright (c) 2026 Hayate Project
 
-Hayate はオープンソースではありません。このリポジトリには、説明と条項だけを置いています。
+Hayate はオープンソースではありません。このリポジトリには、説明と条項、プラグインの開発キットだけを置いています。
