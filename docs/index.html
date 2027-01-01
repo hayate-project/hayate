@@ -57,8 +57,8 @@ td,th{padding:16px 0;border-top:1px solid var(--line);text-align:left;vertical-a
 th{width:46%;padding-right:24px;font-weight:700}
 .wide{overflow-x:auto;margin:28px 0 18px}.wide:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}.cmp{margin:0;min-width:680px;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:12px 0 12px 16px;text-align:right;white-space:nowrap;width:auto}.cmp th:first-child{padding-left:0;text-align:left;white-space:normal;width:34%}.cmp thead th{border-top:0;vertical-align:bottom}.cmp .top1{font-weight:700;color:var(--link)}#compare h3{margin-top:40px}.in>p.lead{margin-top:18px;max-width:46em}
 .how th{width:11em}.how td,.how th{padding:10px 0;font-size:15px}.how th{padding-right:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px)}
-.two ul{padding-left:1.3em;margin-top:24px}
-.two li+li{margin-top:10px}
+.two ul,.one ul{padding-left:1.3em;margin-top:24px}
+.two li+li,.one li+li{margin-top:10px}
 .me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .me>img{width:clamp(72px,14vw,168px)}
 .me div{display:grid;gap:18px;max-width:46em}
@@ -122,9 +122,8 @@ footer span{margin-left:auto}
 <div><h3>サーバーの作業</h3><p>接続先を登録して、SSH ターミナルをタブで使えます。</p></div>
 </div></div></section>
 
-<section class="band soft"><div class="in two">
+<section class="band soft"><div class="in one">
 <div><h2>書いたものを失わないために</h2><ul><li>保存は、新しい内容をディスクへ書き終えてから、元のファイルと入れ替えます。入れ替えられない場所では、控えを残してから上書きします</li><li>保存していない編集は、自動回復の控えから戻せます</li><li>世代を残すバックアップを設定できます</li></ul></div>
-<div><h2>情報を集めません</h2><ul><li>利用者の情報を作者へ送る機能はありません</li><li>広告はありません</li><li>設定は、利用者が選んだフォルダーに保存します</li></ul><p class="note" style="margin-top:20px">詳しくは<a href="https://github.com/hayate-project/hayate/blob/main/PRIVACY.md">プライバシー ポリシー</a>をご覧ください。</p></div>
 </div></section>
 
 <section class="band" id="price"><div class="in two">
