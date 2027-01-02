@@ -29,11 +29,11 @@ Windows 10 (バージョン 2004 以降) と Windows 11 の 64 ビット版
 | 個人が、仕事以外の目的で使う | 無料 |
 | 法人、団体、個人事業主が、業務で使う | 有償ライセンスの販売を始めるまでは無料。始める日は、30 日以上前に[紹介ページ](https://hayate-project.github.io/hayate/)でお知らせします |
 
-詳しくは、[使用許諾条項 (個人向け)](terms.txt) と [使用許諾条項 (事業者向け)](terms-business.txt) をご覧ください。
+詳しくは、[使用許諾条項 (個人向け)](https://hayate-project.github.io/hayate/terms.html) と [使用許諾条項 (事業者向け)](https://hayate-project.github.io/hayate/terms-business.html) をご覧ください。
 
 ## 情報の扱い
 
-[プライバシー ポリシー](PRIVACY.md) をご覧ください。
+[プライバシー ポリシー](https://hayate-project.github.io/hayate/privacy.html) をご覧ください。
 
 ## 問い合わせと不具合の報告
 
