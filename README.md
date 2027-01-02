@@ -37,7 +37,7 @@ Windows 10 (バージョン 2004 以降) と Windows 11 の 64 ビット版
 
 ## 問い合わせと不具合の報告
 
-[Issues](https://github.com/hayate-project/hayate/issues) に書いてください。Hayate の版、Windows の版、起きたことと、そのときの操作があると助かります。
+[Issues](https://github.com/hayate-project/hayate/issues) に書いてください。Hayate のバージョン、Windows のバージョン、起きたことと、そのときの操作があると助かります。
 
 書いた内容は誰でも読めます。文書の中身、パスワード、サーバーの名前などは書かないでください。すべてに返答や対応をする約束はできません。
 
